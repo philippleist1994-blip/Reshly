@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Smart Einkauf</title>
+<title>Reshly</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f7d5b"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
@@ -36,7 +36,11 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 #tb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 #tb button{flex:1;background:none;min-height:56px;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 #tb button b{font-size:22px;line-height:1}#tb button.on{color:var(--ac)}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+button:disabled{opacity:.4}
+#sheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#sheet.on{display:flex}
+.sbox{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
+details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top:10px}details.acc summary{font-weight:700}
+#toast{z-index:60!important;position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #pr{display:none}
 #ck{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 @media print{body>*:not(#pr){display:none!important}body{background:#fff}#pr{display:block;color:#000;background:#fff;font-family:system-ui,sans-serif}
@@ -46,13 +50,13 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 </head>
 <body>
 <main>
-<div class="hd"><img src="icon-192.png" alt="" width="46" height="46"><input id="nm" aria-label="Name der Liste"></div>
+<div class="hd"><img src="icon-192.png" alt="" width="46" height="46"><input id="nm" aria-label="Name der Liste"><button id="shb" aria-label="Teilen und Sichern" style="flex:none;width:50px;padding:0;font-size:22px">📤</button></div>
 <button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px">📲 App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
 <div class="card">
  <div class="row" style="margin-top:0"><input id="q" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><button class="p" id="add" style="flex:none;width:54px;font-size:26px;padding:0" aria-label="Hinzufügen">+</button></div>
- <div class="row"><button id="hd"></button><button id="rs">Haken zurücksetzen</button></div>
+ <div class="row" style="font-size:14px"><button id="ud" disabled>↩ Rückgängig</button><button id="hd"></button><button id="rs">Haken zurücksetzen</button></div>
 </div>
 <details class="card" id="fv"><summary id="fvs">⭐ Dauerbrenner</summary><div id="fvc" style="margin-top:8px"></div><div class="sm" id="fvm" style="margin-top:8px"></div></details>
 <div id="list"></div>
@@ -66,25 +70,28 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 <div class="card" id="rc" style="display:none"></div>
 </section>
 <section class="sec" id="t3">
-<div class="card">
- <b>Teilen & Sichern</b>
- <label class="sm" style="display:flex;gap:8px;align-items:center;margin:8px 0"><input type="checkbox" id="wr" checked style="width:24px;min-height:24px;flex:none">Rezepte mitschicken</label>
- <div class="row"><button class="p" id="sh">Liste teilen</button><button id="sf">Als Datei (.einkauf)</button></div>
- <div class="row"><button id="pf">PDF / drucken</button><button id="fb">Datei importieren</button></div>
- <div class="row"><button id="ex">Als Text kopieren</button><button id="im">Text einfügen</button></div>
- <input type="file" id="fim" style="display:none">
- <div class="row"><button id="bkb">Backup erstellen</button><button id="bkr">Backup wiederherstellen</button></div><input type="file" id="bki" style="display:none">
- <div class="row"><button id="nw">Neue Liste</button></div>
- <textarea id="io" rows="5" style="display:none;margin-top:8px" placeholder=".einkauf-Inhalt hier einfügen"></textarea>
- <div class="row" id="ioa" style="display:none"><button class="p" id="go">Als neue Liste übernehmen</button><button id="mg">Mit Liste zusammenführen</button><button id="cx">Abbrechen</button></div>
- <div class="sm" id="msg" style="margin-top:8px"></div>
-</div>
+<div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 8px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div>
+<div class="row" style="margin-top:0"><button id="bkb">Backup erstellen</button><button id="bkr">Wiederherstellen</button></div><input type="file" id="bki" style="display:none"></div>
 <div class="card" id="old" style="display:none"></div>
+<details class="card"><summary>📦 Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
 <details class="card"><summary>⚙️ KI-Einstellungen</summary>
 <p class="sm">Für das Einlesen brauchst du einen kostenlosen Google-Gemini-Schlüssel: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Er bleibt nur auf diesem Gerät. Im kostenlosen Tarif darf Google die gesendeten Bilder zur Produktverbesserung nutzen.</p>
 <input id="key" type="password" placeholder="Gemini-API-Schlüssel" autocomplete="off"><input id="mdl" style="margin-top:8px" aria-label="Modell"></details>
 </section>
 </main>
+<div id="sheet"><div class="sbox">
+<div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Teilen &amp; Sichern</b><button id="shx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
+<details class="acc" open><summary>Exportieren</summary>
+<label class="sm" style="display:flex;gap:8px;align-items:center;margin:10px 0 0"><input type="checkbox" id="wr" checked style="width:24px;min-height:24px;flex:none">Rezepte mitschicken</label>
+<div class="row"><button class="p" id="sh">Liste teilen</button><button id="sf">Als Datei (.einkauf)</button></div>
+<div class="row"><button id="pf">PDF / drucken</button><button id="ex">Als Text kopieren</button></div></details>
+<details class="acc" id="imp"><summary>Importieren</summary>
+<div class="row"><button id="fb">Datei auswählen</button><button id="im">Text einfügen</button></div><input type="file" id="fim" style="display:none"></details>
+<textarea id="io" rows="5" style="display:none;margin-top:10px" placeholder=".einkauf-Inhalt hier einfügen"></textarea>
+<div class="row" id="ioa" style="display:none"><button class="p" id="go">Als neue Liste übernehmen</button><button id="mg">Mit Liste zusammenführen</button><button id="cx">Abbrechen</button></div>
+<div class="sm" id="msg" style="margin-top:10px"></div>
+<div class="row"><button id="nw">Neue Liste starten</button></div>
+</div></div>
 <nav id="tb"><button class="on" data-t="1"><b>🛒</b>Einkauf</button><button data-t="2"><b>📖</b>Rezepte</button><button data-t="3"><b>⚙️</b>Mehr</button></nav>
 <div id="toast"></div>
 <div id="ck"></div>
@@ -99,7 +106,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const fmt=n=>(Math.round(n*100)/100).toString().replace(".",",");
 let S={name:"Meine Einkaufsliste",entries:[],done:{},cat:{},hide:false},open={};
 try{const r=localStorage.getItem("se1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
-const save=()=>{try{localStorage.setItem("se1",JSON.stringify(S))}catch(e){}};
+let last=JSON.stringify(S);const hist=[];
+const save=()=>{const c=JSON.stringify(S);if(c!==last){hist.push(last);if(hist.length>25)hist.shift();last=c}try{localStorage.setItem("se1",c)}catch(e){}ub()};
+function ub(){const b=$("ud");if(b)b.disabled=!hist.length}
 function parse(t){
  t=t.trim();if(!t)return null;
  const m=t.match(/^(\d+(?:[.,]\d+)?)\s*([a-zA-ZäöüÄÖÜ]+\.?)?\s+(.+)$/);
@@ -202,7 +211,7 @@ $("old").onclick=e=>{const d=e.target.dataset;
  else if(d.ad){if(d.c){A=A.filter(x=>x.id!=d.ad);sa();lists()}else{e.target.dataset.c="1";e.target.textContent="Löschen?"}}};
 function mk(){const gs=groups();return{format:"einkauf",version:1,exportiert:new Date().toISOString(),name:S.name,
  produkte:gs.map(x=>{const p=pack(x);return{name:x.disp,menge:x.has?x.sum:null,einheit:x.unit,kategorie:CATS[S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn)],verpackung:p?{anzahl:p.n,groesse:p.label}:null,herkunft:x.src.map(e=>e.src||"Manuell")}}),eintraege:S.entries,...rz()}}
-function loadTxt(t){tab(3);$("io").style.display="block";$("io").value=t;$("ioa").style.display="flex";const o=readImp();
+function loadTxt(t){sheet(true);$("imp").open=true;$("io").style.display="block";$("io").value=t;$("ioa").style.display="flex";const o=readImp();
  if(o)$("msg").textContent="„"+o.name+"“ enthält "+o.entries.length+" Einträge"+(o.rezepte.length?" und "+o.rezepte.length+" Rezepte":"")+". Wie soll sie übernommen werden?";
  else{$("io").value="";$("io").style.display="none";$("ioa").style.display="none"}}
 $("sf").onclick=share;$("fb").onclick=()=>$("fim").click();
@@ -306,7 +315,7 @@ async function shareLink(){
  const base={format:"einkauf",version:1,name:S.name,eintraege:S.entries.map(e=>({name:e.name,qty:e.qty,unit:e.unit,src:e.src}))};
  let c=await enc(base),rec=rz(),note="";
  if(rec.rezepte){const c2=await enc(Object.assign({},base,rec));if(c2.length<=6000)c=c2;else note=" Die Rezepte waren für den Link zu lang. Nutze dafür „Als Datei“."}
- const url=location.origin+location.pathname+"#einkauf="+c,t=txt()+"\nIn Smart Einkauf öffnen (App kostenlos installierbar):";
+ const url=location.origin+location.pathname+"#einkauf="+c,t=txt()+"\nIn Reshly öffnen (App kostenlos installierbar):";
  try{if(navigator.share){await navigator.share({title:S.name,text:t,url});$("msg").textContent=note.trim();return}}catch(e){if(e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(t+"\n"+url);$("msg").textContent="Text und Link wurden kopiert."+note}catch(e){$("io").style.display="block";$("io").value=t+"\n"+url;$("msg").textContent="Text und Link markieren und kopieren."+note}
 }
@@ -374,7 +383,7 @@ const PK=[
 [/pfeffer|paprikapulver|chilipulver|chiliflocken|cayenne|curry|kreuzkümmel|kümmel|zimt|muskat|kurkuma|gewürz|piment|garam masala|ras el hanout|oregano/,1,"Dose","Gewürzdose"],
 [/pinienkerne/,100,"g","100-g-Packung"],[/walnüsse|mandeln|haselnüsse|cashew|erdnüsse|sonnenblumenkerne|kürbiskerne/,200,"g","200-g-Packung"],[/schokolade|kuvertüre/,100,"g","100-g-Tafel"],
 [/blätterteig|pizzateig|hefeteig|mürbeteig|strudelteig/,1,"Pck","Packung"],[/toast/,500,"g","500-g-Packung"],[/tortilla|wrap/,1,"Pck","Packung"]];
-function pack(x){const p=PK.find(e=>e[0].test(x.nn));if(!p)return null;
+function pack(x){const o=PU.find(e=>x.nn.includes(e.n)),p=o?[0,o.sz,o.u,o.lb]:PK.find(e=>e[0].test(x.nn));if(!p)return null;
  if(x.has&&x.unit===p[2])return{n:Math.ceil(x.sum/p[1]),label:p[3]};
  return{n:1,label:p[3],min:true}}
 const fq=(n,u)=>u==="g"&&n>=1000?fmt(n/1000)+" kg":u==="ml"&&n>=1000?fmt(n/1000)+" l":fmt(n)+(u?" "+u:"");
@@ -386,7 +395,7 @@ function pickAlt(k,i){const g=groups().find(x=>x.k===k);if(!g)return;const b=g.d
  save();render();toast("Gewählt: "+c)}
 async function sendFile(body,fn,title){for(const ty of ["application/json","text/plain"]){const f=new File([body],fn,{type:ty});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==="AbortError")return true}}
  const a=document.createElement("a");a.href=URL.createObjectURL(new File([body],fn,{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();return false}
-$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV}),"Smart-Einkauf-Backup-"+new Date().toISOString().slice(0,10)+".json","Smart Einkauf Backup");if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
+$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV}),"Reshly-Backup-"+new Date().toISOString().slice(0,10)+".json","Reshly Backup");if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
 $("bkr").onclick=()=>$("bki").click();
 $("bki").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{if(f.size>8e6)throw 0;const o=JSON.parse(await f.text()),okE=a=>Array.isArray(a)&&a.every(x=>x&&typeof x.name==="string");
@@ -396,12 +405,24 @@ $("bki").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)re
   save();sa();sr();sf2();render();lists();rcl();fvl();toast("Backup eingespielt.")}
  catch(x){$("msg").textContent="Ungültige Backup-Datei. Es wurde nichts verändert."}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function sheet(on){$("sheet").classList.toggle("on",on)}
+$("shb").onclick=()=>sheet(true);$("shx").onclick=()=>sheet(false);
+$("sheet").onclick=e=>{if(e.target.id==="sheet")sheet(false)};
+$("ud").onclick=()=>{if(!hist.length)return;S=Object.assign({name:"Liste",entries:[],done:{},cat:{},hide:false},JSON.parse(hist.pop()));last=JSON.stringify(S);try{localStorage.setItem("se1",last)}catch(e){}render();ub();toast("Rückgängig gemacht")};
+let PU=[];try{PU=JSON.parse(lg("se_pk")||"[]")}catch(e){}
+const sp=()=>ls("se_pk",JSON.stringify(PU));
+function pkl(){$("pkc").innerHTML='<div class="sm">Überschreibt meine Standardwerte. Beispiel: Produkt „Haferflocken“, Packung „750 g“.</div>'+PU.map(p=>'<div class="row" style="align-items:center;margin-top:8px"><div class="t"><span class="nm">'+esc(p.n)+'</span><div class="sm">'+esc(p.lb)+'</div></div><button data-pd="'+esc(p.n)+'" style="flex:none" aria-label="Löschen">✕</button></div>').join("")+'<div class="row"><input id="pkn" placeholder="Produkt, z. B. Haferflocken" autocomplete="off"></div><div class="row"><input id="pks" placeholder="Packung, z. B. 750 g" autocomplete="off"><input id="pkb" placeholder="Name, z. B. Beutel (optional)" autocomplete="off"></div><div class="row"><button class="p" id="pka">Packungsgröße speichern</button></div>'}
+$("pkc").onclick=e=>{const t=e.target;
+ if(t.dataset.pd){PU=PU.filter(p=>p.n!==t.dataset.pd);sp();pkl();render()}
+ else if(t.id==="pka"){const n=norm($("pkn").value),q=pq($("pks").value);if(!n||!q||!(q.qty>0)){toast("Bitte Produkt und Größe angeben, z. B. 750 g");return}
+  const b=$("pkb").value.trim(),lb=q.qty===1?(b||q.unit):fmt(q.qty)+"-"+q.unit+"-"+(b||"Packung");
+  PU=PU.filter(p=>p.n!==n);PU.unshift({n,sz:q.qty,u:q.unit,lb});sp();pkl();render();toast("Gespeichert: "+n+" – "+lb)}};
 function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
 ["sm2","msg","fvm"].forEach(i=>new MutationObserver(()=>{const t=$(i).textContent.trim();if(t)toast(t)}).observe($(i),{childList:true,characterData:true,subtree:true}));
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-render();lists();rcl();fvl();hashImp();
+render();lists();rcl();fvl();pkl();ub();hashImp();
 if(location.search.includes("shared")){history.replaceState(null,"",location.pathname);try{caches.open("se-share").then(c=>c.match("/shared")).then(r=>r&&r.text().then(t=>{loadTxt(t);caches.delete("se-share")}))}catch(e){}}
 </script>
 </body>
