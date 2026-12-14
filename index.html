@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Smart Einkauf</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f7d5b"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f7d5b"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f3f5f3;--card:#fff;--tx:#17201b;--mu:#66736b;--ac:#2f7d5b;--ac2:#e2f2ea;--bd:#e4e9e5;--in:#eef2ef;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(20,50,35,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -13,6 +13,7 @@
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:640px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom,0px))}
 #nm{font:inherit;font-size:28px;font-weight:800;letter-spacing:-.02em;background:none;border:0;color:inherit;width:100%;padding:8px 0;min-height:0}
+.hd{display:flex;align-items:center;gap:12px}.hd img{width:46px;height:46px;border-radius:12px;flex:none}.hd #nm{width:auto;flex:1;min-width:0}
 .card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%;min-height:50px;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
@@ -45,7 +46,7 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 </head>
 <body>
 <main>
-<input id="nm" aria-label="Name der Liste">
+<div class="hd"><img src="icon-192.png" alt="" width="46" height="46"><input id="nm" aria-label="Name der Liste"></div>
 <button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px">📲 App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
@@ -59,8 +60,8 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 <section class="sec" id="t2">
 <div class="card"><b>📷 Rezepte einlesen</b>
 <label class="sm" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="one" style="width:24px;min-height:24px;flex:none">Alle gewählten Bilder gehören zu einem Rezept (mehrseitig)</label>
-<input type="file" id="fi" accept="image/*,application/pdf" multiple style="margin-top:8px">
-<div class="sm" id="sm2" style="margin-top:8px">Foto, Bilder oder PDF wählen. Fremdsprachige Rezepte werden ins Deutsche übersetzt. Danach prüfst du alles.</div></div>
+<input type="file" id="fi" accept="image/*,application/pdf,video/*" multiple style="margin-top:8px">
+<div class="sm" id="sm2" style="margin-top:8px">Foto, PDF oder kurzes Video (bis ca. 14 MB) wählen. Fremdsprachige Rezepte werden ins Deutsche übersetzt. Danach prüfst du alles.</div></div>
 <div id="rev"></div>
 <div class="card" id="rc" style="display:none"></div>
 </section>
@@ -72,6 +73,7 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
  <div class="row"><button id="pf">PDF / drucken</button><button id="fb">Datei importieren</button></div>
  <div class="row"><button id="ex">Als Text kopieren</button><button id="im">Text einfügen</button></div>
  <input type="file" id="fim" style="display:none">
+ <div class="row"><button id="bkb">Backup erstellen</button><button id="bkr">Backup wiederherstellen</button></div><input type="file" id="bki" style="display:none">
  <div class="row"><button id="nw">Neue Liste</button></div>
  <textarea id="io" rows="5" style="display:none;margin-top:8px" placeholder=".einkauf-Inhalt hier einfügen"></textarea>
  <div class="row" id="ioa" style="display:none"><button class="p" id="go">Als neue Liste übernehmen</button><button id="mg">Mit Liste zusammenführen</button><button id="cx">Abbrechen</button></div>
@@ -128,9 +130,9 @@ function render(){
   if(!it.length)return;
   h+=`<div class="cat"><span>${c}</span><button data-all="${ci}">Alle abhaken</button></div><div class="card">`;
   it.forEach(x=>{
-   const p=pack(x),q=x.has?fmt(x.sum)+(x.unit?" "+x.unit:""):"Menge offen";
+   const p=pack(x),q=x.has?fq(x.sum,x.unit):"Menge offen";
    const srcs=x.src.map(e=>`${e.qty!=null?fmt(e.qty)+" "+(e.unit||""):"?"} · ${esc(e.src||"Manuell")}`).join("<br>");
-   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div><div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fmt(x.sum)+(x.unit?" "+x.unit:""):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px">⭐ Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
+   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px">⭐ Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
   h+="</div>"});
  $("list").innerHTML=h||'<div class="empty">Noch nichts auf der Liste.<br>Tippe oben ein Produkt ein.</div>';
 }
@@ -148,6 +150,7 @@ $("list").onclick=e=>{
  const t=e.target;
  if(t.dataset.fv){favAdd(t.dataset.fv);t.textContent="✓ gespeichert"}
  else if(t.dataset.qs){setQty(t.dataset.qs)}
+ else if(t.dataset.alt){pickAlt(t.dataset.alt,+t.dataset.o)}
  else if(t.dataset.ck){S.done[t.dataset.ck]=!S.done[t.dataset.ck];save();render()}
  else if(t.dataset.all!=null){groups().forEach(x=>{if((S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))==t.dataset.all)S.done[x.k]=true});save();render()}
  else if(t.dataset.rm){const k=t.dataset.rm;S.entries=S.entries.filter(en=>norm(en.name)+"|"+(en.unit||"")!==k);delete S.done[k];save();render()}
@@ -211,14 +214,14 @@ function pdf(){
  const gs=groups();if(!gs.length){$("msg").textContent="Die Liste ist noch leer.";return}
  let h="<h2>"+esc(S.name)+"</h2><div>"+new Date().toLocaleDateString("de-DE")+" · "+gs.length+" Produkte</div>";
  CATS.forEach((c,ci)=>{const it=gs.filter(x=>(S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))===ci);if(!it.length)return;
-  h+="<h3>"+c+"</h3><table><tr><th></th><th>Anzahl</th><th>Verpackung</th><th>Gesamtmenge</th><th>Produkt</th></tr>"+it.map(x=>{const p=pack(x);return"<tr><td>"+(S.done[x.k]?"☑":"☐")+"</td><td>"+(p?(p.min?"mind. ":"")+p.n:"–")+"</td><td>"+(p?p.label:"–")+"</td><td>"+(x.has?fmt(x.sum)+(x.unit?" "+x.unit:""):"Menge offen")+"</td><td>"+esc(x.disp)+"</td></tr>"}).join("")+"</table>"});
+  h+="<h3>"+c+"</h3><table><tr><th></th><th>Anzahl</th><th>Verpackung</th><th>Gesamtmenge</th><th>Produkt</th></tr>"+it.map(x=>{const p=pack(x);return"<tr><td>"+(S.done[x.k]?"☑":"☐")+"</td><td>"+(p?(p.min?"mind. ":"")+p.n:"–")+"</td><td>"+(p?p.label:"–")+"</td><td>"+(x.has?fq(x.sum,x.unit):"Menge offen")+"</td><td>"+esc(x.disp)+"</td></tr>"}).join("")+"</table>"});
  $("pr").innerHTML=h;$("msg").textContent="Im Druckdialog als Ziel „Als PDF speichern“ wählen.";setTimeout(()=>window.print(),80);
 }
 $("pf").onclick=pdf;
 let RB=[];try{RB=JSON.parse(lg("se_rec")||"[]")}catch(e){}
 const sr=()=>ls("se_rec",JSON.stringify(RB)),ro={};
 function mergeRb(a){let n=0;(a||[]).forEach(r=>{if(!RB.some(x=>x.name===r.name)){RB.unshift(r);n++}});RB=RB.slice(0,100);sr();rcl();if(n)$("msg").textContent+=" "+n+" Rezepte wurden in „Rezepte“ ergänzt."}
-const P='Lies dieses Rezept (Foto(s) oder PDF; mehrere Bilder sind Seiten desselben Rezepts, wenn sie zusammengehören). Gib NUR JSON zurück: {"rezepte":[{"name":string|null,"garart":string|null,"temperatur":string|null,"portionen":string|null,"aktivzeit_min":number|null,"gesamtzeit_min":number|null,"vorbereiten":[string],"schritte":[string],"luecken":[string],"zutaten":[{"name":string,"menge":number|null,"einheit":string|null,"optional":boolean,"alternative":string|null,"unsicher":boolean,"originaltext":string}]}]}. Regeln: Nichts erfinden. Zeiten, Temperaturen und Mengen nur aus dem Rezept. Fehlt oder ist etwas unleserlich: null bzw. unsicher=true und in luecken kurz beschreiben (z. B. "Backzeit fehlt"). garart: z. B. Backen, Braten, Kochen, Schmoren, Grillen, Ohne Garen. vorbereiten: Dinge vor dem Start (Ofen vorheizen, abwiegen, schneiden), je ein kurzer Satz. schritte: in richtiger Reihenfolge, genau EINE Handlung pro Schritt, kurzer Befehlssatz (ca. 12 Wörter), Zeiten und Temperaturen im Satz nennen (z. B. "Im Ofen backen: 25 Min. bei 180 °C."). Wartezeiten beginnen mit "⏳ ". Keine Erklärungen, keine Wiederholungen, nichts weglassen, was zum Gelingen nötig ist. Mengen als Zahl (½ = 0.5), Einheit kurz (g, kg, ml, l, EL, TL, Stk, Bund, Pck, Dose). Zutatennamen ohne Mengen. WICHTIG: Gib ALLE Texte auf Deutsch aus (name, garart, vorbereiten, schritte, luecken, zutaten.name, zutaten.alternative), auch wenn das Rezept in einer anderen Sprache geschrieben ist. Übersetze Zutaten mit dem in Deutschland üblichen Namen (z. B. carrots = Möhren, scallions = Frühlingszwiebeln). In originaltext bleibt der Originalwortlaut. Rechne nur eindeutig um (lb/oz in g, fl oz in ml, °F in °C, gerundet). Tassen (cups) nicht in Gramm umrechnen, sondern als "Tasse" übernehmen.';
+const P='Lies dieses Rezept (Foto(s), PDF oder Video mit Ton; bei Videos Bild und Gesprochenes auswerten; mehrere Bilder sind Seiten desselben Rezepts, wenn sie zusammengehören). Gib NUR JSON zurück: {"rezepte":[{"name":string|null,"garart":string|null,"temperatur":string|null,"portionen":string|null,"aktivzeit_min":number|null,"gesamtzeit_min":number|null,"vorbereiten":[string],"schritte":[string],"luecken":[string],"zutaten":[{"name":string,"menge":number|null,"einheit":string|null,"optional":boolean,"alternative":string|null,"unsicher":boolean,"originaltext":string}]}]}. Regeln: Nichts erfinden. Zeiten, Temperaturen und Mengen nur aus dem Rezept. Fehlt oder ist etwas unleserlich: null bzw. unsicher=true und in luecken kurz beschreiben (z. B. "Backzeit fehlt"). garart: z. B. Backen, Braten, Kochen, Schmoren, Grillen, Ohne Garen. vorbereiten: Dinge vor dem Start (Ofen vorheizen, abwiegen, schneiden), je ein kurzer Satz. schritte: in richtiger Reihenfolge, genau EINE Handlung pro Schritt, kurzer Befehlssatz (ca. 12 Wörter), Zeiten und Temperaturen im Satz nennen (z. B. "Im Ofen backen: 25 Min. bei 180 °C."). Wartezeiten beginnen mit "⏳ ". Keine Erklärungen, keine Wiederholungen, nichts weglassen, was zum Gelingen nötig ist. Mengen als Zahl (½ = 0.5), Einheit kurz (g, kg, ml, l, EL, TL, Stk, Bund, Pck, Dose). Zutatennamen ohne Mengen. WICHTIG: Gib ALLE Texte auf Deutsch aus (name, garart, vorbereiten, schritte, luecken, zutaten.name, zutaten.alternative), auch wenn das Rezept in einer anderen Sprache geschrieben ist. Übersetze Zutaten mit dem in Deutschland üblichen Namen (z. B. carrots = Möhren, scallions = Frühlingszwiebeln). In originaltext bleibt der Originalwortlaut. Rechne nur eindeutig um (lb/oz in g, fl oz in ml, °F in °C, gerundet). Tassen (cups) nicht in Gramm umrechnen, sondern als "Tasse" übernehmen.';
 const cl=(v,n)=>v==null?"":String(v).slice(0,n),la=a=>Array.isArray(a)?a.slice(0,80).map(x=>String(x).slice(0,300)).filter(x=>x.trim()):[];
 const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(",","."));return isNaN(n)?null:n};
 const RD={art:"",temp:"",port:"",ta:null,tg:null,vor:[],st:[],luecken:[]};
@@ -231,6 +234,7 @@ async function scan(files){
   const nm=grp[i].map(f=>f.name).join(", ");
   $("sm2").textContent="Lese Rezept "+(i+1)+" von "+grp.length+" …";
   try{
+   if(grp[i].filter(f=>!f.type.startsWith("image/")).reduce((a,f)=>a+f.size,0)>14e6)throw new Error("Zu groß (über 14 MB). Bei Videos: kürzen oder in niedrigerer Qualität aufnehmen.");
    const ds=[];for(const f of grp[i])ds.push(await b64(f));
    const r=await gf("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(M)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":K},body:JSON.stringify({contents:[{parts:[{text:P}].concat(ds.map(d=>({inlineData:{mimeType:d.mime,data:d.data}})))}],generationConfig:{responseMimeType:"application/json"}})});
    if(!r.ok){const t=r.status;let m="";try{m=(await r.json()).error.message}catch(x){}throw new Error(t==429?"Anfrage- oder Tageslimit erreicht. Später erneut versuchen.":"Fehler "+t+(m?": "+m.slice(0,160):""))}
@@ -257,8 +261,8 @@ $("rev").onclick=e=>{const d=e.target.dataset;
  else if(d.ra!=null){R[d.ra].z.push({name:"",menge:null,einheit:"",opt:false,alt:"",u:false,o:""});rev()}
  else if(d.rx!=null){R.splice(d.rx,1);rev()}
  else if(e.target.id==="ok")commit()};
-function addRec(r){let n=0,o=0;r.z.forEach(z=>{if(!z.name.trim())return;if(z.u)o++;
- const u=UN[String(z.einheit).toLowerCase().replace(".","")];let q=z.menge,unit=z.einheit;
+function addRec(r,f){let n=0,o=0;r.z.forEach(z=>{if(!z.name.trim())return;if(z.u)o++;
+ const u=UN[String(z.einheit).toLowerCase().replace(".","")];let q=z.menge==null?null:Math.round(z.menge*(f||1)*100)/100,unit=z.einheit;
  if(q!=null){if(u){q*=u[1];unit=u[0]}else if(!unit)unit="Stk"}
  S.entries.push({name:z.name.trim()+(z.alt?" oder "+z.alt:"")+(z.opt?" (optional)":""),qty:q,unit:q==null?"":unit,src:r.name});n++});return[n,o]}
 function commit(){
@@ -270,7 +274,7 @@ function commit(){
 const sel={};
 const fm=m=>m||m===0?m+" Min.":"";
 const hl=t=>esc(t).replace(/(\d+(?:[–,.-]\d+)?\s?(?:Min\.?|Minuten|Std\.?|Stunden?|Sek\.?|°\s?C))/g,"<b>$1</b>");
-function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+'<div class="row"><button data-rq="'+r.id+'">Zur Einkaufsliste</button></div></div>'}
+function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Portionen einkaufen (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'<div class="row"><button data-rq="'+r.id+'">Zur Einkaufsliste</button></div></div>'}
 function rcl(){$("rc").style.display=RB.length?"block":"none";
  $("rc").innerHTML=RB.length?'<b>Rezepte</b><div class="row"><button class="p" id="rsel">Ausgewählte zur Einkaufsliste</button></div>'+RB.map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?r.port+" Port.":""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
   return '<div style="margin-top:12px"><div class="row" style="align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div><button data-rk="'+r.id+'" style="flex:none">Kochen</button><button data-rl="'+r.id+'" style="flex:none" aria-label="Rezept löschen">✕</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):""}
@@ -288,7 +292,7 @@ $("rc").onclick=e=>{const t=e.target,d=t.dataset,f=id=>RB.find(r=>r.id==id);
  if(d.rs){sel[d.rs]=t.checked}
  else if(d.rk){const x=f(d.rk);if(x)cook(x)}
  else if(d.rq||t.id==="rsel"){const L=d.rq?[f(d.rq)]:RB.filter(r=>sel[r.id]);if(!L.length||!L[0]){$("sm2").textContent="Bitte zuerst Rezepte ankreuzen.";window.scrollTo(0,0);return}
-  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x);n+=a;o+=b});save();render();tab(1);$("sm2").textContent=n+" Zutaten aus "+L.length+" Rezept(en) zur Einkaufsliste hinzugefügt."+(o?" "+o+" noch unsicher.":"");window.scrollTo(0,0)}
+  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x,pf(x));n+=a;o+=b});save();render();tab(1);$("sm2").textContent=n+" Zutaten aus "+L.length+" Rezept(en) zur Einkaufsliste hinzugefügt."+(o?" "+o+" noch unsicher.":"");window.scrollTo(0,0)}
  else if(d.rl){if(d.c){RB=RB.filter(r=>r.id!=d.rl);sr();rcl()}else{t.dataset.c="1";t.textContent="Löschen?"}}
  else{const v=t.closest("[data-rv]");if(v){ro[v.dataset.rv]=!ro[v.dataset.rv];rcl()}}};
 function rz(){if(!$("wr").checked)return{};const u=RB.filter(r=>S.entries.some(e=>e.src===r.name));
@@ -296,7 +300,7 @@ function rz(){if(!$("wr").checked)return{};const u=RB.filter(r=>S.entries.some(e
 const b2u=b=>{let t="";const a=new Uint8Array(b);for(let i=0;i<a.length;i+=8192)t+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
 async function enc(o){return b2u(await new Response(new Blob([JSON.stringify(o)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer())}
 async function dec(c){const a=Uint8Array.from(atob(c.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)),t=await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream("gzip"))).text();if(t.length>2e6)throw 0;return t}
-function txt(){const gs=groups();let t=S.name+"\n";CATS.forEach((c,ci)=>{const it=gs.filter(x=>(S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))===ci);if(it.length)t+="\n"+c+"\n"+it.map(x=>"• "+(x.has?fmt(x.sum)+(x.unit?" "+x.unit:"")+" ":"")+x.disp).join("\n")+"\n"});return t}
+function txt(){const gs=groups();let t=S.name+"\n";CATS.forEach((c,ci)=>{const it=gs.filter(x=>(S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))===ci);if(it.length)t+="\n"+c+"\n"+it.map(x=>"• "+(x.has?fq(x.sum,x.unit)+" ":"")+x.disp).join("\n")+"\n"});return t}
 async function shareLink(){
  if(!S.entries.length){$("msg").textContent="Die Liste ist noch leer.";return}
  const base={format:"einkauf",version:1,name:S.name,eintraege:S.entries.map(e=>({name:e.name,qty:e.qty,unit:e.unit,src:e.src}))};
@@ -373,6 +377,25 @@ const PK=[
 function pack(x){const p=PK.find(e=>e[0].test(x.nn));if(!p)return null;
  if(x.has&&x.unit===p[2])return{n:Math.ceil(x.sum/p[1]),label:p[3]};
  return{n:1,label:p[3],min:true}}
+const fq=(n,u)=>u==="g"&&n>=1000?fmt(n/1000)+" kg":u==="ml"&&n>=1000?fmt(n/1000)+" l":fmt(n)+(u?" "+u:"");
+function pf(r){const b=parseFloat(r.port);if(!(b>0))return 1;const i=[...document.querySelectorAll("[data-pf]")].find(e=>e.dataset.pf==r.id),t=i?parseFloat(String(i.value).replace(",",".")):NaN;return t>0?t/b:1}
+function altc(x){const b=x.disp.replace(/ \(optional\)$/,"");if(!/ oder /i.test(b))return"";return '<div style="margin:6px 0 2px"><span class="sm">Welches kaufen? </span>'+b.split(/ oder /i).map((o,i)=>'<button class="tag" data-alt="'+esc(x.k)+'" data-o="'+i+'" style="min-height:40px;border:0;margin:2px 4px 2px 0;font-size:14px">'+esc(o.trim())+'</button>').join("")+'</div>'}
+function pickAlt(k,i){const g=groups().find(x=>x.k===k);if(!g)return;const b=g.disp.replace(/ \(optional\)$/,""),sf=b!==g.disp?" (optional)":"",c=b.split(/ oder /i)[i].trim()+sf,nk=norm(c)+"|"+(g.unit||"");
+ S.entries.forEach(e=>{if(norm(e.name)+"|"+(e.unit||"")===k)e.name=c});
+ if(nk!==k){if(S.done[k]!=null)S.done[nk]=S.done[k];delete S.done[k];delete S.cat[k]}
+ save();render();toast("Gewählt: "+c)}
+async function sendFile(body,fn,title){for(const ty of ["application/json","text/plain"]){const f=new File([body],fn,{type:ty});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==="AbortError")return true}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new File([body],fn,{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();return false}
+$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV}),"Smart-Einkauf-Backup-"+new Date().toISOString().slice(0,10)+".json","Smart Einkauf Backup");if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
+$("bkr").onclick=()=>$("bki").click();
+$("bki").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{if(f.size>8e6)throw 0;const o=JSON.parse(await f.text()),okE=a=>Array.isArray(a)&&a.every(x=>x&&typeof x.name==="string");
+  if(o.format!=="einkauf-backup"||o.version!==1||!o.liste||!okE(o.liste.entries)||!Array.isArray(o.gespeichert)||!o.gespeichert.every(x=>x&&x.s&&okE(x.s.entries))||!Array.isArray(o.rezepte)||!o.rezepte.every(r=>r&&typeof r.name==="string"&&Array.isArray(r.z))||!okE(o.dauerbrenner))throw 0;
+  if(!confirm("Backup einspielen? Alle aktuellen Daten in der App (Liste, gespeicherte Listen, Rezepte, Dauerbrenner) werden ersetzt."))return;
+  S=Object.assign({name:"Einkaufsliste",entries:[],done:{},cat:{},hide:false},o.liste);A=o.gespeichert;RB=o.rezepte.map(r=>Object.assign({},RD,r));FV=o.dauerbrenner;
+  save();sa();sr();sf2();render();lists();rcl();fvl();toast("Backup eingespielt.")}
+ catch(x){$("msg").textContent="Ungültige Backup-Datei. Es wurde nichts verändert."}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
