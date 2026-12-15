@@ -76,7 +76,7 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 </defs></svg>
 <main>
-<div class="hd"><img src="icon-192.png" alt="" width="36" height="36"><button id="lb" class="lbtn" aria-label="Listen wechseln"><span id="lbt"></span><svg class="ic"><use href="#i-chev"/></svg></button><button id="shb" class="gh" aria-label="Teilen und Sichern"><svg class="ic"><use href="#i-share"/></svg></button></div>
+<div class="hd" id="hdr"><img src="icon-192.png" alt="" width="36" height="36"><button id="lb" class="lbtn" aria-label="Listen wechseln"><span id="lbt"></span><svg class="ic"><use href="#i-chev"/></svg></button><button id="shb" class="gh" aria-label="Teilen und Sichern"><svg class="ic"><use href="#i-share"/></svg></button></div>
 <button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px"><svg class="ic"><use href="#i-dl"/></svg> App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
@@ -90,6 +90,7 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <div id="rc"></div>
 </section>
 <section class="sec" id="t3">
+<div style="font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px">Mehr</div>
 <div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 8px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div>
 <div class="row" style="margin-top:0"><button id="bkb">Backup erstellen</button><button id="bkr">Wiederherstellen</button></div><input type="file" id="bki" style="display:none"></div>
 <details class="card"><summary><svg class="ic"><use href="#i-pkg"/></svg>Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
@@ -179,7 +180,7 @@ function render(){
    const srcs=x.src.map(e=>`${e.qty!=null?fmt(e.qty)+" "+(e.unit||""):"?"} · ${esc(e.src||"Manuell")}`).join("<br>");
    h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px"><svg class="ic star" style="width:15px;height:15px"><use href="#i-star"/></svg> Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
   h+="</div>"});
- $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button><button data-act="fv">Dauerbrenner</button></div></div>';
+ $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div></div>';
 }
 function add(){
  const p=parse($("q").value);if(!p)return;
@@ -468,7 +469,7 @@ $("lsheet").onclick=e=>{if(e.target.id==="lsheet")sh2("lsheet",false)};
 $("lb").onclick=()=>{lists();sh2("lsheet",true)};
 $("rcam").onclick=()=>$("fc").click();$("rfile").onclick=()=>$("fi").click();
 $("fc").onchange=e=>{scan([...e.target.files]);e.target.value=""};
-function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("addbar").style.display=n===1?"flex":"none";CT=n;sb();window.scrollTo(0,0)}
+function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("hdr").style.display=n===1?"flex":"none";$("addbar").style.display=n===1?"flex":"none";CT=n;sb();window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
 ["sm2","msg","fvm"].forEach(i=>new MutationObserver(()=>{const t=$(i).textContent.trim();if(t)toast(t)}).observe($(i),{childList:true,characterData:true,subtree:true}));
