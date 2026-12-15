@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>Reshly</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2f7d5b"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1b6b44"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f3f5f3;--card:#fff;--tx:#17201b;--mu:#66736b;--ac:#2f7d5b;--ac2:#e2f2ea;--bd:#e4e9e5;--in:#eef2ef;--sh:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(20,50,35,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f8f9fa;--card:#fff;--tx:#17201b;--mu:#667069;--ac:#1b6b44;--ac2:#e6f2ec;--bd:#e5e7eb;--in:#f1f3f2;--sh:none;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101512;--card:#1a211d;--tx:#eef3ef;--mu:#9aa79f;--ac:#5fbf92;--ac2:#223a2e;--bd:#26302a;--in:#232c26;--sh:none;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#101512;--card:#1a211d;--tx:#eef3ef;--mu:#9aa79f;--ac:#5fbf92;--ac2:#223a2e;--bd:#26302a;--in:#232c26;--sh:none;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:12px 16px calc(96px + env(safe-area-inset-bottom,0px))}
-#nm{font:inherit;font-size:28px;font-weight:800;letter-spacing:-.02em;background:none;border:0;color:inherit;width:100%;padding:8px 0;min-height:0}
-.hd{display:flex;align-items:center;gap:12px}.hd img{width:46px;height:46px;border-radius:12px;flex:none}.hd #nm{width:auto;flex:1;min-width:0}
-.card{background:var(--card);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+main{max-width:640px;margin:0 auto;padding:12px 16px calc(160px + env(safe-area-inset-bottom,0px))}
+#nm{font:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;text-overflow:ellipsis;background:none;border:0;color:inherit;width:100%;padding:8px 0;min-height:0}
+.hd{display:flex;align-items:center;gap:12px}.hd img{width:36px;height:36px;border-radius:10px;flex:none}.hd #nm{width:auto;flex:1;min-width:0}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:12px;border:1px solid var(--bd)}
 input,select,textarea{font:inherit;color:var(--tx);background:var(--in);border:2px solid transparent;border-radius:14px;padding:12px 14px;width:100%;min-height:50px;outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
 button{font:inherit;min-height:50px;border-radius:14px;border:0;background:var(--in);color:var(--tx);padding:0 16px;font-weight:600}
@@ -36,11 +36,19 @@ summary{font-weight:700;min-height:32px;cursor:pointer}
 #tb{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 #tb button{flex:1;background:none;min-height:56px;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
 #tb button b{font-size:22px;line-height:1}#tb button.on{color:var(--ac)}
-button:disabled{opacity:.4}
+button:disabled{opacity:.4}button{transition:opacity .15s,transform .1s}button:active{transform:scale(.98)}
+.ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.ic.star{fill:#d4a017;stroke:#d4a017}
+summary{list-style:none;display:flex;align-items:center;gap:10px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";margin-left:auto;width:20px;height:20px;background:currentColor;opacity:.6;transition:transform .2s;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center/contain no-repeat}
+details[open]>summary::after{transform:rotate(180deg)}
+.gh{flex:none;width:44px;min-height:44px;padding:0;background:none;display:flex;align-items:center;justify-content:center;color:var(--mu)}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:0 0 12px;scrollbar-width:none}.pill{flex:none;min-height:36px;border-radius:18px;font-size:13px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:var(--card);border:1px solid var(--bd)}.pill .ic{width:16px;height:16px}
+#addbar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:21;display:flex;gap:8px;padding:8px 12px;max-width:640px;margin:0 auto;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px)}
+#tb .ic{width:24px;height:24px}
 #sheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#sheet.on{display:flex}
 .sbox{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top:10px}details.acc summary{font-weight:700}
-#toast{z-index:60!important;position:fixed;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#toast{z-index:60!important;position:fixed;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #pr{display:none}
 #ck{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
 @media print{body>*:not(#pr){display:none!important}body{background:#fff}#pr{display:block;color:#000;background:#fff;font-family:system-ui,sans-serif}
@@ -49,20 +57,31 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="i-cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-pkg" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+</defs></svg>
 <main>
-<div class="hd"><img src="icon-192.png" alt="" width="46" height="46"><input id="nm" aria-label="Name der Liste"><button id="shb" aria-label="Teilen und Sichern" style="flex:none;width:50px;padding:0;font-size:22px">📤</button></div>
-<button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px">📲 App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
+<div class="hd"><img src="icon-192.png" alt="" width="36" height="36"><input id="nm" aria-label="Name der Liste"><button id="shb" class="gh" aria-label="Teilen und Sichern"><svg class="ic"><use href="#i-share"/></svg></button></div>
+<button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px"><svg class="ic"><use href="#i-dl"/></svg> App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
-<div class="card">
- <div class="row" style="margin-top:0"><input id="q" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><button class="p" id="add" style="flex:none;width:54px;font-size:26px;padding:0" aria-label="Hinzufügen">+</button></div>
- <div class="row" style="font-size:14px"><button id="ud" disabled>↩ Rückgängig</button><button id="hd"></button><button id="rs">Haken zurücksetzen</button></div>
-</div>
-<details class="card" id="fv"><summary id="fvs">⭐ Dauerbrenner</summary><div id="fvc" style="margin-top:8px"></div><div class="sm" id="fvm" style="margin-top:8px"></div></details>
+<div id="pl" class="pills"><button class="pill" id="ud" disabled><svg class="ic"><use href="#i-undo"/></svg>Rückgängig</button><button class="pill" id="hd"><svg class="ic"><use href="#i-filter"/></svg><span id="hdt"></span></button><button class="pill" id="rs"><svg class="ic"><use href="#i-reset"/></svg>Zurücksetzen</button></div>
+<details class="card" id="fv"><summary id="fvs"></summary><div id="fvc" style="margin-top:8px"></div><div class="sm" id="fvm" style="margin-top:8px"></div></details>
 <div id="list"></div>
 </section>
 <section class="sec" id="t2">
-<div class="card"><b>📷 Rezepte einlesen</b>
+<div class="card"><b style="display:flex;align-items:center;gap:8px"><svg class="ic"><use href="#i-cam"/></svg>Rezepte einlesen</b>
 <label class="sm" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="one" style="width:24px;min-height:24px;flex:none">Alle gewählten Bilder gehören zu einem Rezept (mehrseitig)</label>
 <input type="file" id="fi" accept="image/*,application/pdf,video/*" multiple style="margin-top:8px">
 <div class="sm" id="sm2" style="margin-top:8px">Foto, PDF oder kurzes Video (bis ca. 14 MB) wählen. Fremdsprachige Rezepte werden ins Deutsche übersetzt. Danach prüfst du alles.</div></div>
@@ -73,8 +92,8 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 8px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div>
 <div class="row" style="margin-top:0"><button id="bkb">Backup erstellen</button><button id="bkr">Wiederherstellen</button></div><input type="file" id="bki" style="display:none"></div>
 <div class="card" id="old" style="display:none"></div>
-<details class="card"><summary>📦 Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
-<details class="card"><summary>⚙️ KI-Einstellungen</summary>
+<details class="card"><summary><svg class="ic"><use href="#i-pkg"/></svg>Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
+<details class="card"><summary><svg class="ic"><use href="#i-set"/></svg>KI-Einstellungen</summary>
 <p class="sm">Für das Einlesen brauchst du einen kostenlosen Google-Gemini-Schlüssel: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Er bleibt nur auf diesem Gerät. Im kostenlosen Tarif darf Google die gesendeten Bilder zur Produktverbesserung nutzen.</p>
 <input id="key" type="password" placeholder="Gemini-API-Schlüssel" autocomplete="off"><input id="mdl" style="margin-top:8px" aria-label="Modell"></details>
 </section>
@@ -92,7 +111,8 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <div class="sm" id="msg" style="margin-top:10px"></div>
 <div class="row"><button id="nw">Neue Liste starten</button></div>
 </div></div>
-<nav id="tb"><button class="on" data-t="1"><b>🛒</b>Einkauf</button><button data-t="2"><b>📖</b>Rezepte</button><button data-t="3"><b>⚙️</b>Mehr</button></nav>
+<nav id="tb"><button class="on" data-t="1"><svg class="ic"><use href="#i-cart"/></svg>Einkauf</button><button data-t="2"><svg class="ic"><use href="#i-book"/></svg>Rezepte</button><button data-t="3"><svg class="ic"><use href="#i-set"/></svg>Mehr</button></nav>
+<div id="addbar"><input id="q" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><button class="p" id="add" aria-label="Hinzufügen" style="flex:none;width:50px;padding:0"><svg class="ic"><use href="#i-plus"/></svg></button></div>
 <div id="toast"></div>
 <div id="ck"></div>
 <div id="pr"></div>
@@ -132,7 +152,7 @@ function render(){
  const gs=groups(),total=gs.length,dn=gs.filter(x=>S.done[x.k]).length;
  const pct=total?Math.round(dn/total*100):0;
  $("sum").innerHTML=`<b>${dn} von ${total} Produkten erledigt – ${pct} %</b><div class="bar"><i style="width:${pct}%"></i></div><div class="sm">${S.entries.length} Einträge · ${new Set(S.entries.map(e=>e.src||"").filter(Boolean)).size} Rezepte · ${gs.filter(x=>x.src.length>1).length} zusammengeführt · ${gs.filter(x=>!x.has).length} ohne Menge</div>`;
- $("hd").textContent=S.hide?"Alle anzeigen":"Nur offene zeigen";
+ $("hdt").textContent=S.hide?"Alle anzeigen":"Nur offene";$("pl").style.display=(total||hist.length)?"flex":"none";$("sum").style.display=total?"block":"none";
  let h="";
  CATS.forEach((c,ci)=>{
   const it=gs.filter(x=>(S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))===ci&&!(S.hide&&S.done[x.k]));
@@ -141,9 +161,9 @@ function render(){
   it.forEach(x=>{
    const p=pack(x),q=x.has?fq(x.sum,x.unit):"Menge offen";
    const srcs=x.src.map(e=>`${e.qty!=null?fmt(e.qty)+" "+(e.unit||""):"?"} · ${esc(e.src||"Manuell")}`).join("<br>");
-   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px">⭐ Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
+   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px"><svg class="ic star" style="width:15px;height:15px"><use href="#i-star"/></svg> Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
   h+="</div>"});
- $("list").innerHTML=h||'<div class="empty">Noch nichts auf der Liste.<br>Tippe oben ein Produkt ein.</div>';
+ $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div></div>';
 }
 function add(){
  const p=parse($("q").value);if(!p)return;
@@ -339,7 +359,7 @@ let FV=[];try{FV=JSON.parse(lg("se_fav")||"[]")}catch(e){}
 const sf2=()=>ls("se_fav",JSON.stringify(FV)),fs={};
 const onList=f=>S.entries.some(e=>e.src==="Dauerbrenner"&&norm(e.name)===norm(f.name));
 function fvl(){
- $("fvs").textContent="⭐ Dauerbrenner"+(FV.length?" ("+FV.length+")":"");
+ $("fvs").innerHTML='<svg class="ic star"><use href="#i-star"/></svg>Dauerbrenner'+(FV.length?" ("+FV.length+")":"");
  $("fvc").innerHTML=(FV.length?'<div class="row"><button class="p" id="fva">Ausgewählte zur Liste</button><button id="fvall">Alle wählen</button></div>':'<div class="sm">Noch leer. Trage unten Produkte ein, die du oft brauchst.</div>')+FV.map(f=>'<div class="row" style="align-items:center;margin-top:8px"><input type="checkbox" data-fs="'+f.id+'" '+(fs[f.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t"><span class="nm">'+esc(f.name)+'</span><div class="sm">'+(f.qty!=null?fmt(f.qty)+(f.unit?" "+f.unit:""):"Menge offen")+(onList(f)?' · <span class="tag">schon auf der Liste</span>':"")+'</div></div><input data-fq="'+f.id+'" value="'+esc(f.qty!=null?fmt(f.qty)+(f.unit?" "+f.unit:""):"")+'" placeholder="Menge" aria-label="Menge" style="flex:0 0 100px;min-height:44px;padding:8px 10px"><button data-fd="'+f.id+'" style="flex:none" aria-label="Löschen">✕</button></div>').join("")+'<div class="row" style="margin-top:10px"><input id="fvi" placeholder="z. B. 6 Bananen, Gurke" autocomplete="off"><button id="fvb" style="flex:none">Speichern</button></div>'}
 function fvSave(){const p=parse($("fvi").value);if(!p)return;const ex=FV.find(f=>norm(f.name)===norm(p.name));if(ex){ex.qty=p.qty;ex.unit=p.unit}else FV.push({id:Date.now(),name:p.name.trim(),qty:p.qty,unit:p.unit});sf2();fvl();$("fvi").focus()}
 function favAdd(k){const x=groups().find(g=>g.k===k);if(!x||FV.some(f=>norm(f.name)===x.nn))return;FV.push({id:Date.now(),name:x.disp,qty:x.has?x.sum:null,unit:x.unit});sf2();fvl()}
@@ -417,7 +437,7 @@ $("pkc").onclick=e=>{const t=e.target;
  else if(t.id==="pka"){const n=norm($("pkn").value),q=pq($("pks").value);if(!n||!q||!(q.qty>0)){toast("Bitte Produkt und Größe angeben, z. B. 750 g");return}
   const b=$("pkb").value.trim(),lb=q.qty===1?(b||q.unit):fmt(q.qty)+"-"+q.unit+"-"+(b||"Packung");
   PU=PU.filter(p=>p.n!==n);PU.unshift({n,sz:q.qty,u:q.unit,lb});sp();pkl();render();toast("Gespeichert: "+n+" – "+lb)}};
-function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}window.scrollTo(0,0)}
+function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("addbar").style.display=n===1?"flex":"none";window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
 ["sm2","msg","fvm"].forEach(i=>new MutationObserver(()=>{const t=$(i).textContent.trim();if(t)toast(t)}).observe($(i),{childList:true,characterData:true,subtree:true}));
