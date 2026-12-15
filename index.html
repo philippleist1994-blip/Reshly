@@ -48,7 +48,9 @@ details[open]>summary::after{transform:rotate(180deg)}
 #sheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#sheet.on{display:flex}
 .sbox{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top:10px}details.acc summary{font-weight:700}
-#rsheet,#lsheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#rsheet.on,#lsheet.on{display:flex}
+#rsheet,#lsheet,#psheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#rsheet.on,#lsheet.on,#psheet.on{display:flex}
+.sp{width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp 1s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
+.t{position:relative}.chv{position:absolute;right:0;top:2px;width:18px;height:18px;opacity:.4;transition:transform .2s}.open .chv{transform:rotate(180deg)}.t .nm{padding-right:24px}
 .lbtn{flex:1;min-width:0;justify-content:flex-start;background:none;font-size:22px;font-weight:700;padding:0 4px;display:flex;align-items:center;gap:6px;min-height:44px;letter-spacing:-.01em;text-align:left}.lbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbtn .ic{opacity:.6}
 #selbar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:21;display:none;align-items:center;gap:12px;padding:10px 14px;max-width:640px;margin:0 auto;background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}#selc{flex:1;font-weight:600}
 #toast{z-index:60!important;position:fixed;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -81,18 +83,19 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
 <div id="pl" class="pills"><button class="pill" id="ud" disabled><svg class="ic"><use href="#i-undo"/></svg>Rückgängig</button><button class="pill" id="hd"><svg class="ic"><use href="#i-filter"/></svg><span id="hdt"></span></button><button class="pill" id="rs"><svg class="ic"><use href="#i-reset"/></svg>Zurücksetzen</button><button class="pill" id="prz"><svg class="ic"><use href="#i-plus"/></svg>Rezept</button></div>
-<details class="card" id="fv"><summary id="fvs"></summary><div id="fvc" style="margin-top:8px"></div><div class="sm" id="fvm" style="margin-top:8px"></div></details>
 <div id="list"></div>
 </section>
 <section class="sec" id="t2">
 <div class="row" style="margin:0 0 12px;align-items:center"><div style="flex:1;font-size:22px;font-weight:700;letter-spacing:-.01em">Rezepte</div><button class="p" id="radd" style="flex:none"><svg class="ic"><use href="#i-plus"/></svg> Rezept</button></div>
+<input id="rq" type="search" placeholder="Rezepte durchsuchen" style="display:none;margin-bottom:10px"><div id="rch" class="pills" style="display:none"></div>
 <div id="rev"></div>
 <div id="rc"></div>
 </section>
 <section class="sec" id="t3">
 <div style="font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px">Mehr</div>
-<div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 8px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div>
+<div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 4px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div><div class="sm" id="bkn" style="margin:0 0 8px"></div>
 <div class="row" style="margin-top:0"><button id="bkb">Backup erstellen</button><button id="bkr">Wiederherstellen</button></div><input type="file" id="bki" style="display:none"></div>
+<div class="card"><label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="wl" style="width:24px;min-height:24px;flex:none">Display im Einkauf-Tab anlassen</label></div>
 <details class="card"><summary><svg class="ic"><use href="#i-pkg"/></svg>Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
 <details class="card"><summary><svg class="ic"><use href="#i-set"/></svg>KI-Einstellungen</summary>
 <p class="sm">Für das Einlesen brauchst du einen kostenlosen Google-Gemini-Schlüssel: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Er bleibt nur auf diesem Gerät. Im kostenlosen Tarif darf Google die gesendeten Bilder zur Produktverbesserung nutzen.</p>
@@ -114,11 +117,12 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <nav id="tb"><button class="on" data-t="1"><svg class="ic"><use href="#i-cart"/></svg>Einkauf</button><button data-t="2"><svg class="ic"><use href="#i-book"/></svg>Rezepte</button><button data-t="3"><svg class="ic"><use href="#i-set"/></svg>Mehr</button></nav>
 <div id="rsheet"><div class="sbox">
 <div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Rezept hinzufügen</b><button id="rsx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
+<div id="kbox" class="card" style="display:none;margin:8px 0"><div class="sm">Für das Einlesen brauchst du einen kostenlosen Gemini-Schlüssel (<a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">hier erstellen</a>). Er bleibt auf diesem Gerät.</div><div class="row"><input id="kk" type="password" placeholder="Schlüssel einfügen" autocomplete="off"><button class="p" id="kks" style="flex:none">Speichern</button></div></div>
 <div class="sm" style="margin:8px 0">Foto, PDF oder kurzes Video (bis ca. 14 MB). Fremdsprachige Rezepte werden ins Deutsche übersetzt.</div>
 <div class="row"><button class="p" id="rcam">Foto aufnehmen</button><button id="rfile">Datei wählen</button></div>
 <input type="file" id="fi" accept="image/*,application/pdf,video/*" multiple style="display:none"><input type="file" id="fc" accept="image/*" capture="environment" style="display:none">
 <label class="sm" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="one" style="width:24px;min-height:24px;flex:none">Mehrere Seiten gewählt? Dann zusammen als ein Rezept lesen</label>
-<div class="sm" id="sm2" style="margin-top:10px"></div>
+<div id="spin" style="display:none;align-items:center;gap:10px;margin-top:12px"><span class="sp"></span><span style="flex:1;font-size:14px">Rezept wird gelesen …</span><button id="scx" style="flex:none;min-height:40px">Abbrechen</button></div><div class="sm" id="sm2" style="margin-top:10px"></div>
 </div></div>
 <div id="lsheet"><div class="sbox">
 <div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Listen</b><button id="lsx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
@@ -129,7 +133,13 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <div class="row"><button class="p" id="nw">+ Neue Liste</button></div>
 </div></div>
 <div id="selbar"><span id="selc"></span><button class="p" id="selb">Zur Einkaufsliste</button></div>
-<div id="addbar"><input id="q" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><button class="p" id="add" aria-label="Hinzufügen" style="flex:none;width:50px;padding:0"><svg class="ic"><use href="#i-plus"/></svg></button></div>
+<div id="psheet"><div class="sbox">
+<div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Produkte hinzufügen</b><button id="psx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
+<div class="row"><input id="pn" list="dl" placeholder="Neues Produkt, z. B. 20 Eier" autocomplete="off"><button class="p" id="pna" style="flex:none;width:50px;padding:0" aria-label="Zur Liste"><svg class="ic"><use href="#i-plus"/></svg></button><button id="pnf" style="flex:none;width:50px;padding:0" aria-label="Als Dauerbrenner merken"><svg class="ic star"><use href="#i-star"/></svg></button></div>
+<div id="psug"></div><div class="sm" id="fvm" style="margin-top:6px"></div><div id="fvc"></div>
+<div style="position:sticky;bottom:0;background:var(--card);padding-top:10px"><button class="p" id="pgo" style="width:100%">Nichts gewählt</button></div>
+</div></div>
+<div id="addbar"><button id="pbtn" class="gh" aria-label="Produkte hinzufügen"><svg class="ic star"><use href="#i-star"/></svg></button><input id="q" list="dl" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><datalist id="dl"></datalist><button class="p" id="add" aria-label="Hinzufügen" style="flex:none;width:50px;padding:0"><svg class="ic"><use href="#i-plus"/></svg></button></div>
 <div id="toast"></div>
 <div id="ck"></div>
 <div id="pr"></div>
@@ -144,7 +154,7 @@ const fmt=n=>(Math.round(n*100)/100).toString().replace(".",",");
 let S={name:"Meine Einkaufsliste",entries:[],done:{},cat:{},hide:false},open={};
 try{const r=localStorage.getItem("se1");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
 let last=JSON.stringify(S);const hist=[];
-const save=()=>{const c=JSON.stringify(S);if(c!==last){hist.push(last);if(hist.length>25)hist.shift();last=c}try{localStorage.setItem("se1",c)}catch(e){}ub()};
+const save=()=>{const c=JSON.stringify(S);if(c!==last){hist.push(last);if(hist.length>25)hist.shift();last=c}try{localStorage.setItem("se1",c)}catch(e){}ub();trk()};
 function ub(){const b=$("ud");if(b)b.disabled=!hist.length}
 function parse(t){
  t=t.trim();if(!t)return null;
@@ -178,7 +188,7 @@ function render(){
   it.forEach(x=>{
    const p=pack(x),q=x.has?fq(x.sum,x.unit):"Menge offen";
    const srcs=x.src.map(e=>`${e.qty!=null?fmt(e.qty)+" "+(e.unit||""):"?"} · ${esc(e.src||"Manuell")}`).join("<br>");
-   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px"><svg class="ic star" style="width:15px;height:15px"><use href="#i-star"/></svg> Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
+   h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><svg class="ic chv"><use href="#i-chev"/></svg><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px"><svg class="ic star" style="width:15px;height:15px"><use href="#i-star"/></svg> Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
   h+="</div>"});
  $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div></div>';
 }
@@ -190,17 +200,17 @@ function add(){
 $("add").onclick=add;$("q").onkeydown=e=>{if(e.key==="Enter")add()};
 $("nm").onchange=e=>{S.name=e.target.value||"Einkaufsliste";save();$("lbt").textContent=S.name};
 $("hd").onclick=()=>{S.hide=!S.hide;save();render()};
-$("rs").onclick=()=>{S.done={};save();render()};
+$("rs").onclick=()=>{S.done={};save();render();toast("Haken zurückgesetzt","Rückgängig",undo)};
 $("nw").onclick=()=>{arch();S={name:"Neue Einkaufsliste",entries:[],done:{},cat:{},hide:false};save();render();lists();sh2("lsheet",false);tab(1);$("msg").textContent="Die vorige Liste findest du unter „Weitere Listen“."};
 $("list").onclick=e=>{
  const t=e.target;
  if(t.dataset.fv){favAdd(t.dataset.fv);t.textContent="✓ gespeichert"}
  else if(t.dataset.qs){setQty(t.dataset.qs)}
  else if(t.dataset.alt){pickAlt(t.dataset.alt,+t.dataset.o)}
- else if(t.dataset.act){if(t.dataset.act==="rs")sh2("rsheet",true);else{$("fv").open=true;fvl();$("fv").scrollIntoView({behavior:"smooth"})}}
+ else if(t.dataset.act){sh2("rsheet",true)}
  else if(t.dataset.ck){S.done[t.dataset.ck]=!S.done[t.dataset.ck];save();render()}
  else if(t.dataset.all!=null){groups().forEach(x=>{if((S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))==t.dataset.all)S.done[x.k]=true});save();render()}
- else if(t.dataset.rm){const k=t.dataset.rm;S.entries=S.entries.filter(en=>norm(en.name)+"|"+(en.unit||"")!==k);delete S.done[k];save();render()}
+ else if(t.dataset.rm){const k=t.dataset.rm;S.entries=S.entries.filter(en=>norm(en.name)+"|"+(en.unit||"")!==k);delete S.done[k];save();render();toast("Produkt entfernt","Rückgängig",undo)}
  else if(t.closest("[data-op]")&&!["SELECT","INPUT"].includes(t.tagName)){const k=t.closest("[data-op]").dataset.op;open[k]=!open[k];render()}
 };
 $("list").onchange=e=>{if(e.target.dataset.cs){S.cat[e.target.dataset.cs]=+e.target.value;save();render()}};
@@ -235,7 +245,7 @@ function b64(f){return new Promise((res,rej)=>{const fr=new FileReader();fr.oner
   im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);res({mime:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]})};
   im.onerror=()=>res({mime:f.type,data:raw});im.src=fr.result};
  fr.readAsDataURL(f)})}
-async function gf(u,o){for(let t=0;;t++){try{const r=await fetch(u,o);if(r.ok||t>=3||![429,500,502,503,504].includes(r.status))return r}catch(e){if(t>=3)throw new Error("Keine Verbindung zu Google.")}$("sm2").textContent="Google ist gerade ausgelastet, neuer Versuch ("+(t+1)+" von 3) …";await new Promise(s=>setTimeout(s,2500*(t+1)))}}
+async function gf(u,o){for(let t=0;;t++){try{const r=await fetch(u,o);if(r.ok||t>=3||![429,500,502,503,504].includes(r.status))return r}catch(e){if(e.name==="AbortError")throw e;if(t>=3)throw new Error("Keine Verbindung zu Google.")}$("sm2").textContent="Google ist gerade ausgelastet, neuer Versuch ("+(t+1)+" von 3) …";await new Promise(s=>setTimeout(s,2500*(t+1)))}}
 $("fi").onchange=e=>{scan([...e.target.files]);e.target.value=""};
 $("key").value=K;$("mdl").value=M;
 $("key").onchange=e=>{K=e.target.value.trim();ls("se_key",K)};
@@ -269,13 +279,13 @@ $("pf").onclick=pdf;
 let RB=[];try{RB=JSON.parse(lg("se_rec")||"[]")}catch(e){}
 const sr=()=>ls("se_rec",JSON.stringify(RB)),ro={};
 function mergeRb(a){let n=0;(a||[]).forEach(r=>{if(!RB.some(x=>x.name===r.name)){RB.unshift(r);n++}});RB=RB.slice(0,100);sr();rcl();if(n)$("msg").textContent+=" "+n+" Rezepte wurden in „Rezepte“ ergänzt."}
-const P='Lies dieses Rezept (Foto(s), PDF oder Video mit Ton; bei Videos Bild und Gesprochenes auswerten; mehrere Bilder sind Seiten desselben Rezepts, wenn sie zusammengehören). Gib NUR JSON zurück: {"rezepte":[{"name":string|null,"garart":string|null,"temperatur":string|null,"portionen":string|null,"aktivzeit_min":number|null,"gesamtzeit_min":number|null,"vorbereiten":[string],"schritte":[string],"luecken":[string],"zutaten":[{"name":string,"menge":number|null,"einheit":string|null,"optional":boolean,"alternative":string|null,"unsicher":boolean,"originaltext":string}]}]}. Regeln: Nichts erfinden. Zeiten, Temperaturen und Mengen nur aus dem Rezept. Fehlt oder ist etwas unleserlich: null bzw. unsicher=true und in luecken kurz beschreiben (z. B. "Backzeit fehlt"). garart: z. B. Backen, Braten, Kochen, Schmoren, Grillen, Ohne Garen. vorbereiten: Dinge vor dem Start (Ofen vorheizen, abwiegen, schneiden), je ein kurzer Satz. schritte: in richtiger Reihenfolge, genau EINE Handlung pro Schritt, kurzer Befehlssatz (ca. 12 Wörter), Zeiten und Temperaturen im Satz nennen (z. B. "Im Ofen backen: 25 Min. bei 180 °C."). Wartezeiten beginnen mit "⏳ ". Keine Erklärungen, keine Wiederholungen, nichts weglassen, was zum Gelingen nötig ist. Mengen als Zahl (½ = 0.5), Einheit kurz (g, kg, ml, l, EL, TL, Stk, Bund, Pck, Dose). Zutatennamen ohne Mengen. WICHTIG: Gib ALLE Texte auf Deutsch aus (name, garart, vorbereiten, schritte, luecken, zutaten.name, zutaten.alternative), auch wenn das Rezept in einer anderen Sprache geschrieben ist. Übersetze Zutaten mit dem in Deutschland üblichen Namen (z. B. carrots = Möhren, scallions = Frühlingszwiebeln). In originaltext bleibt der Originalwortlaut. Rechne nur eindeutig um (lb/oz in g, fl oz in ml, °F in °C, gerundet). Tassen (cups) nicht in Gramm umrechnen, sondern als "Tasse" übernehmen.';
+const P='Lies dieses Rezept (Foto(s), PDF oder Video mit Ton; bei Videos Bild und Gesprochenes auswerten; mehrere Bilder sind Seiten desselben Rezepts, wenn sie zusammengehören). Gib NUR JSON zurück: {"rezepte":[{"name":string|null,"garart":string|null,"temperatur":string|null,"portionen":string|null,"aktivzeit_min":number|null,"gesamtzeit_min":number|null,"vorbereiten":[string],"schritte":[string],"luecken":[string],"zutaten":[{"name":string,"menge":number|null,"einheit":string|null,"optional":boolean,"alternative":string|null,"unsicher":boolean,"originaltext":string}]}]}. Regeln: Nichts erfinden. Zeiten, Temperaturen und Mengen nur aus dem Rezept. Fehlt oder ist etwas unleserlich: null bzw. unsicher=true und in luecken kurz beschreiben (z. B. "Backzeit fehlt"). garart: z. B. Backen, Braten, Kochen, Schmoren, Grillen, Ohne Garen. vorbereiten: Dinge vor dem Start (Ofen vorheizen, abwiegen, schneiden), je ein kurzer Satz. schritte: in richtiger Reihenfolge, genau EINE Handlung pro Schritt, kurzer Befehlssatz (ca. 12 Wörter), Zeiten und Temperaturen im Satz nennen (z. B. "Im Ofen backen: 25 Min. bei 180 °C."). Wartezeiten beginnen mit "⏳ ". Keine Erklärungen, keine Wiederholungen, nichts weglassen, was zum Gelingen nötig ist. Mengen als Zahl (½ = 0.5), Einheit kurz (g, kg, ml, l, EL, TL, Stk, Bund, Pck, Dose). Zutatennamen ohne Mengen. portionen: Angabe wortgetreu wie im Rezept inklusive Wort (z. B. "4 Personen", "12 Stück", "1 Portion"). WICHTIG: Gib ALLE Texte auf Deutsch aus (name, garart, vorbereiten, schritte, luecken, zutaten.name, zutaten.alternative), auch wenn das Rezept in einer anderen Sprache geschrieben ist. Übersetze Zutaten mit dem in Deutschland üblichen Namen (z. B. carrots = Möhren, scallions = Frühlingszwiebeln). In originaltext bleibt der Originalwortlaut. Rechne nur eindeutig um (lb/oz in g, fl oz in ml, °F in °C, gerundet). Tassen (cups) nicht in Gramm umrechnen, sondern als "Tasse" übernehmen.';
 const cl=(v,n)=>v==null?"":String(v).slice(0,n),la=a=>Array.isArray(a)?a.slice(0,80).map(x=>String(x).slice(0,300)).filter(x=>x.trim()):[];
 const num=v=>{if(v==null||v==="")return null;const n=parseFloat(String(v).replace(",","."));return isNaN(n)?null:n};
 const RD={art:"",temp:"",port:"",ta:null,tg:null,vor:[],st:[],luecken:[]};
 RB=RB.map(r=>Object.assign({},RD,r));
 function mkR(x,fn){return{name:x.name||fn.replace(/\.[^.]+$/,""),art:cl(x.garart,40),temp:cl(x.temperatur,30),port:cl(x.portionen,20),ta:num(x.aktivzeit_min),tg:num(x.gesamtzeit_min),vor:la(x.vorbereiten),st:la(x.schritte),luecken:la(x.luecken),z:(x.zutaten||[]).map(z=>({name:String(z.name||""),menge:typeof z.menge==="number"?z.menge:null,einheit:z.einheit||"",opt:!!z.optional,alt:z.alternative||"",u:!!z.unsicher,o:z.originaltext||""}))}}
-async function scan(files){
+async function scan0(files){
  if(!K){$("sm2").textContent="Bitte zuerst unter „Mehr“ → „KI-Einstellungen“ den Gemini-Schlüssel eintragen.";return}
  const grp=$("one").checked?[files]:files.map(f=>[f]);
  for(let i=0;i<grp.length;i++){
@@ -284,12 +294,12 @@ async function scan(files){
   try{
    if(grp[i].filter(f=>!f.type.startsWith("image/")).reduce((a,f)=>a+f.size,0)>14e6)throw new Error("Zu groß (über 14 MB). Bei Videos: kürzen oder in niedrigerer Qualität aufnehmen.");
    const ds=[];for(const f of grp[i])ds.push(await b64(f));
-   const r=await gf("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(M)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":K},body:JSON.stringify({contents:[{parts:[{text:P}].concat(ds.map(d=>({inlineData:{mimeType:d.mime,data:d.data}})))}],generationConfig:{responseMimeType:"application/json"}})});
+   const r=await gf("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(M)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":K},signal:AC&&AC.signal,body:JSON.stringify({contents:[{parts:[{text:P}].concat(ds.map(d=>({inlineData:{mimeType:d.mime,data:d.data}})))}],generationConfig:{responseMimeType:"application/json"}})});
    if(!r.ok){const t=r.status;let m="";try{m=(await r.json()).error.message}catch(x){}throw new Error(t==429?"Anfrage- oder Tageslimit erreicht. Später erneut versuchen.":"Fehler "+t+(m?": "+m.slice(0,160):""))}
    const j=await r.json();
    const o=JSON.parse(j.candidates[0].content.parts.map(p=>p.text||"").join("").replace(/```json|```/g,""));
    (o.rezepte||[]).forEach(x=>R.push(mkR(x,grp[i][0].name)));
-  }catch(e){$("sm2").textContent="„"+nm+"“: "+e.message;rev();return}
+  }catch(e){$("sm2").textContent=e.name==="AbortError"?"Einlesen abgebrochen.":"„"+nm+"“: "+e.message;rev();return}
  }
  $("sm2").textContent="Fertig. Bitte prüfe die Rezepte und speichere sie.";rev();sh2("rsheet",false);tab(2);
 }
@@ -320,13 +330,13 @@ function commit(){
  $("sm2").textContent=n+" Rezept(e) gespeichert"+(open?" ("+open+" Zutaten noch unsicher)":"")+". Sie sind unten angehakt. Tippe auf „Ausgewählte zur Einkaufsliste“, wenn sie auf die Liste sollen.";
 }
 const sel={};
-const fm=m=>m||m===0?m+" Min.":"";
+const fm=m=>{if(m==null||m==="")return"";m=+m;if(m<60)return m+" Min.";if(m<1440){const h=Math.floor(m/60),r=Math.round(m%60);return h+" Std."+(r?" "+r+" Min.":"")}const d=Math.floor(m/1440),h=Math.round((m%1440)/60);return d+(d>1?" Tage":" Tag")+(h?" "+h+" Std.":"")};
 const hl=t=>esc(t).replace(/(\d+(?:[–,.-]\d+)?\s?(?:Min\.?|Minuten|Std\.?|Stunden?|Sek\.?|°\s?C))/g,"<b>$1</b>");
-function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Portionen einkaufen (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'</div>'}
+function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Für wie viele einkaufen? (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'<div class="row"><input data-ga="'+r.id+'" value="'+esc(r.art)+'" placeholder="Garart (z. B. Backen)" aria-label="Garart"></div><div class="row"><button data-rl="'+r.id+'">Rezept löschen</button></div></div>'}
 function rcl(){
- $("rc").innerHTML=RB.length?RB.map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?r.port+" Port.":""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
-  return '<div class="card"><div class="row" style="margin-top:0;align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div><button data-rl="'+r.id+'" style="flex:none" aria-label="Rezept löschen">✕</button></div><div class="row"><button class="p" data-rk="'+r.id+'">Kochen</button><button data-rq="'+r.id+'">Zur Liste</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-book"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Noch keine Rezepte</div><div class="sm">Fotografiere ein Rezept oder lade ein PDF hoch. Die App bringt es in eine einheitliche Form.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button></div></div>';
- sb()}
+ $("rc").innerHTML=RB.length?RV().map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?(/^\d+([.,]\d+)?$/.test(String(r.port).trim())?r.port+" Portionen":r.port):""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+  return '<div class="card'+(ro[r.id]?' open':'')+'"><div class="row" style="margin-top:0;align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><svg class="ic chv"><use href="#i-chev"/></svg><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div></div><div class="row"><button class="p" data-rk="'+r.id+'">'+lbl(r)+'</button><button data-rq="'+r.id+'">Zur Liste</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-book"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Noch keine Rezepte</div><div class="sm">Fotografiere ein Rezept oder lade ein PDF hoch. Die App bringt es in eine einheitliche Form.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button></div></div>';
+ fbar();sb()}
 let CK=null;
 function ckv(){const n=CK.s.length;
  $("ck").innerHTML='<div class="sm">'+esc(CK.r.name)+' · '+(CK.i+1)+' von '+n+'</div><div class="bar"><i style="width:'+Math.round((CK.i+1)/n*100)+'%"></i></div><div style="flex:1;overflow:auto;font-size:28px;line-height:1.35;font-weight:600;padding:12px 0">'+CK.s[CK.i]+'</div><div class="row"><button id="ckp" style="min-height:64px">Zurück</button><button class="p" id="ckn" style="min-height:64px">'+(CK.i==n-1?"Fertig":"Weiter")+'</button></div><div class="row"><button id="ckx">Kochmodus beenden</button></div>'}
@@ -342,7 +352,7 @@ $("rc").onclick=e=>{const t=e.target,d=t.dataset,f=id=>RB.find(r=>r.id==id);
  else if(d.rs){sel[d.rs]=t.checked;sb()}
  else if(d.rk){const x=f(d.rk);if(x)cook(x)}
  else if(d.rq||t.id==="rsel"){const L=d.rq?[f(d.rq)]:RB.filter(r=>sel[r.id]);if(!L.length||!L[0]){$("sm2").textContent="Bitte zuerst Rezepte ankreuzen.";window.scrollTo(0,0);return}
-  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x,pf(x));n+=a;o+=b});L.forEach(x=>{delete sel[x.id]});save();render();rcl();tab(1);$("sm2").textContent=n+" Zutaten aus "+L.length+" Rezept(en) zur Einkaufsliste hinzugefügt."+(o?" "+o+" noch unsicher.":"");window.scrollTo(0,0)}
+  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x,pf(x));n+=a;o+=b});L.forEach(x=>{delete sel[x.id]});save();render();rcl();toast(n+" Zutaten aus "+L.length+" Rezept(en) hinzugefügt","Liste ansehen",()=>tab(1),6000)}
  else if(d.rl){if(d.c){RB=RB.filter(r=>r.id!=d.rl);sr();rcl()}else{t.dataset.c="1";t.textContent="Löschen?"}}
  else{const v=t.closest("[data-rv]");if(v){ro[v.dataset.rv]=!ro[v.dataset.rv];rcl()}}};
 function rz(){if(!$("wr").checked)return{};const u=RB.filter(r=>S.entries.some(e=>e.src===r.name));
@@ -379,21 +389,7 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$("ios").styl
 let FV=[];try{FV=JSON.parse(lg("se_fav")||"[]")}catch(e){}
 const sf2=()=>ls("se_fav",JSON.stringify(FV)),fs={};
 const onList=f=>S.entries.some(e=>e.src==="Dauerbrenner"&&norm(e.name)===norm(f.name));
-function fvl(){
- $("fvs").innerHTML='<svg class="ic star"><use href="#i-star"/></svg>Dauerbrenner'+(FV.length?" ("+FV.length+")":"");
- $("fvc").innerHTML=(FV.length?'<div class="row"><button class="p" id="fva">Ausgewählte zur Liste</button><button id="fvall">Alle wählen</button></div>':'<div class="sm">Noch leer. Trage unten Produkte ein, die du oft brauchst.</div>')+FV.map(f=>'<div class="row" style="align-items:center;margin-top:8px"><input type="checkbox" data-fs="'+f.id+'" '+(fs[f.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t"><span class="nm">'+esc(f.name)+'</span><div class="sm">'+(f.qty!=null?fmt(f.qty)+(f.unit?" "+f.unit:""):"Menge offen")+(onList(f)?' · <span class="tag">schon auf der Liste</span>':"")+'</div></div><input data-fq="'+f.id+'" value="'+esc(f.qty!=null?fmt(f.qty)+(f.unit?" "+f.unit:""):"")+'" placeholder="Menge" aria-label="Menge" style="flex:0 0 100px;min-height:44px;padding:8px 10px"><button data-fd="'+f.id+'" style="flex:none" aria-label="Löschen">✕</button></div>').join("")+'<div class="row" style="margin-top:10px"><input id="fvi" placeholder="z. B. 6 Bananen, Gurke" autocomplete="off"><button id="fvb" style="flex:none">Speichern</button></div>'}
-function fvSave(){const p=parse($("fvi").value);if(!p)return;const ex=FV.find(f=>norm(f.name)===norm(p.name));if(ex){ex.qty=p.qty;ex.unit=p.unit}else FV.push({id:Date.now(),name:p.name.trim(),qty:p.qty,unit:p.unit});sf2();fvl();$("fvi").focus()}
 function favAdd(k){const x=groups().find(g=>g.k===k);if(!x||FV.some(f=>norm(f.name)===x.nn))return;FV.push({id:Date.now(),name:x.disp,qty:x.has?x.sum:null,unit:x.unit});sf2();fvl()}
-$("fvc").onclick=e=>{const t=e.target,d=t.dataset;
- if(d.fs){fs[d.fs]=t.checked}
- else if(d.fd){if(d.c){FV=FV.filter(f=>f.id!=d.fd);delete fs[d.fd];sf2();fvl()}else{t.dataset.c="1";t.textContent="Löschen?"}}
- else if(t.id==="fvall"){FV.forEach(f=>{fs[f.id]=true});fvl()}
- else if(t.id==="fvb")fvSave();
- else if(t.id==="fva"){const L=FV.filter(f=>fs[f.id]);if(!L.length){$("fvm").textContent="Bitte zuerst Produkte ankreuzen.";return}
-  let n=0,k=0,bad=0;L.forEach(f=>{if(onList(f))k++;else{const i=[...document.querySelectorAll("[data-fq]")].find(x=>x.dataset.fq==f.id),p=i?pq(i.value):{qty:f.qty,unit:f.unit};if(!p){bad++;return}S.entries.push({name:f.name,qty:p.qty,unit:p.qty==null?"":p.unit,src:"Dauerbrenner"});n++}delete fs[f.id]});
-  save();render();fvl();$("fvm").textContent=n+" Produkte zur Einkaufsliste hinzugefügt"+(k?" ("+k+" waren schon drauf)":"")+(bad?" ("+bad+" mit ungültiger Menge ausgelassen)":"")+"."}};
-$("fvc").onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="fvi")fvSave()};
-$("fv").ontoggle=fvl;
 function pq(v){v=String(v||"").trim();if(!v)return{qty:null,unit:""};const m=v.match(/^(\d+(?:[.,]\d+)?)\s*([a-zA-ZäöüÄÖÜ.]*)$/);if(!m)return null;const u=UN[m[2].toLowerCase().replace(".","")],q=parseFloat(m[1].replace(",","."));return u?{qty:q*u[1],unit:u[0]}:{qty:q,unit:m[2]||"Stk"}}
 function setQty(k){const i=[...document.querySelectorAll("[data-qe]")].find(x=>x.dataset.qe===k),p=pq(i&&i.value),g=groups().find(x=>x.k===k);
  if(!p){toast("Menge nicht erkannt. Beispiel: 500 g oder 6");return}
@@ -401,7 +397,7 @@ function setQty(k){const i=[...document.querySelectorAll("[data-qe]")].find(x=>x
  S.entries=S.entries.filter(e=>norm(e.name)+"|"+(e.unit||"")!==k);
  S.entries.push({name:g.disp,qty:p.qty,unit:u,src:"Menge angepasst"});
  if(nk!==k){if(S.done[k]!=null)S.done[nk]=S.done[k];if(S.cat[k]!=null)S.cat[nk]=S.cat[k];delete S.done[k];delete S.cat[k]}
- open[nk]=true;save();render();toast("Menge geändert: "+g.disp+(p.qty!=null?" – "+fmt(p.qty)+(u?" "+u:""):""))}
+ open[nk]=true;save();render();toast("Menge geändert: "+g.disp+(p.qty!=null?" – "+fmt(p.qty)+(u?" "+u:""):""),"Rückgängig",undo)}
 const PK=[
 [/tomatenmark/,200,"g","200-g-Tube"],[/passierte tomaten/,500,"g","500-g-Packung"],[/gehackte tomaten|dosentomaten|stückige tomaten/,400,"g","400-g-Dose"],[/tomate/,500,"g","500-g-Schale"],
 [/kokosmilch/,400,"ml","400-ml-Dose"],[/mandeldrink|hafermilch|haferdrink|sojadrink|sojamilch|pflanzendrink/,1000,"ml","1-l-Packung"],
@@ -433,10 +429,10 @@ function altc(x){const b=x.disp.replace(/ \(optional\)$/,"");if(!/ oder /i.test(
 function pickAlt(k,i){const g=groups().find(x=>x.k===k);if(!g)return;const b=g.disp.replace(/ \(optional\)$/,""),sf=b!==g.disp?" (optional)":"",c=b.split(/ oder /i)[i].trim()+sf,nk=norm(c)+"|"+(g.unit||"");
  S.entries.forEach(e=>{if(norm(e.name)+"|"+(e.unit||"")===k)e.name=c});
  if(nk!==k){if(S.done[k]!=null)S.done[nk]=S.done[k];delete S.done[k];delete S.cat[k]}
- save();render();toast("Gewählt: "+c)}
+ save();render();toast("Gewählt: "+c,"Rückgängig",undo)}
 async function sendFile(body,fn,title){for(const ty of ["application/json","text/plain"]){const f=new File([body],fn,{type:ty});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==="AbortError")return true}}
  const a=document.createElement("a");a.href=URL.createObjectURL(new File([body],fn,{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();return false}
-$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV}),"Reshly-Backup-"+new Date().toISOString().slice(0,10)+".json","Reshly Backup");if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
+$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV}),"Reshly-Backup-"+new Date().toISOString().slice(0,10)+".json","Reshly Backup");ls("se_bk",Date.now());bkt();if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
 $("bkr").onclick=()=>$("bki").click();
 $("bki").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{if(f.size>8e6)throw 0;const o=JSON.parse(await f.text()),okE=a=>Array.isArray(a)&&a.every(x=>x&&typeof x.name==="string");
@@ -449,7 +445,8 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}ca
 function sheet(on){$("sheet").classList.toggle("on",on)}
 $("shb").onclick=()=>sheet(true);$("shx").onclick=()=>sheet(false);
 $("sheet").onclick=e=>{if(e.target.id==="sheet")sheet(false)};
-$("ud").onclick=()=>{if(!hist.length)return;S=Object.assign({name:"Liste",entries:[],done:{},cat:{},hide:false},JSON.parse(hist.pop()));last=JSON.stringify(S);try{localStorage.setItem("se1",last)}catch(e){}render();ub();toast("Rückgängig gemacht")};
+function undo(){if(!hist.length)return;S=Object.assign({name:"Liste",entries:[],done:{},cat:{},hide:false},JSON.parse(hist.pop()));last=JSON.stringify(S);try{localStorage.setItem("se1",last)}catch(e){}render();ub();toast("Rückgängig gemacht")}
+$("ud").onclick=undo;
 let PU=[];try{PU=JSON.parse(lg("se_pk")||"[]")}catch(e){}
 const sp=()=>ls("se_pk",JSON.stringify(PU));
 function pkl(){$("pkc").innerHTML='<div class="sm">Überschreibt meine Standardwerte. Beispiel: Produkt „Haferflocken“, Packung „750 g“.</div>'+PU.map(p=>'<div class="row" style="align-items:center;margin-top:8px"><div class="t"><span class="nm">'+esc(p.n)+'</span><div class="sm">'+esc(p.lb)+'</div></div><button data-pd="'+esc(p.n)+'" style="flex:none" aria-label="Löschen">✕</button></div>').join("")+'<div class="row"><input id="pkn" placeholder="Produkt, z. B. Haferflocken" autocomplete="off"></div><div class="row"><input id="pks" placeholder="Packung, z. B. 750 g" autocomplete="off"><input id="pkb" placeholder="Name, z. B. Beutel (optional)" autocomplete="off"></div><div class="row"><button class="p" id="pka">Packungsgröße speichern</button></div>'}
@@ -460,7 +457,7 @@ $("pkc").onclick=e=>{const t=e.target;
   PU=PU.filter(p=>p.n!==n);PU.unshift({n,sz:q.qty,u:q.unit,lb});sp();pkl();render();toast("Gespeichert: "+n+" – "+lb)}};
 let CT=1;
 function sb(){const n=RB.filter(r=>sel[r.id]).length;$("selbar").style.display=n&&CT===2?"flex":"none";$("selc").textContent=n+" ausgewählt"}
-function sh2(id,on){$(id).classList.toggle("on",on)}
+function sh2(id,on){$(id).classList.toggle("on",on);if(id==="rsheet"&&on)$("kbox").style.display=K?"none":"block"}
 $("selb").onclick=()=>$("rc").onclick({target:{dataset:{},id:"rsel"}});
 $("radd").onclick=$("prz").onclick=()=>sh2("rsheet",true);
 $("rsx").onclick=()=>sh2("rsheet",false);$("lsx").onclick=()=>sh2("lsheet",false);
@@ -469,12 +466,61 @@ $("lsheet").onclick=e=>{if(e.target.id==="lsheet")sh2("lsheet",false)};
 $("lb").onclick=()=>{lists();sh2("lsheet",true)};
 $("rcam").onclick=()=>$("fc").click();$("rfile").onclick=()=>$("fi").click();
 $("fc").onchange=e=>{scan([...e.target.files]);e.target.value=""};
-function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("hdr").style.display=n===1?"flex":"none";$("addbar").style.display=n===1?"flex":"none";CT=n;sb();window.scrollTo(0,0)}
+let AC=null;
+async function scan(files){AC=new AbortController();$("spin").style.display="flex";try{await scan0(files)}finally{$("spin").style.display="none";AC=null}}
+$("scx").onclick=()=>{AC&&AC.abort()};
+$("kks").onclick=()=>{const v=$("kk").value.trim();if(!v)return;K=v;ls("se_key",K);$("key").value=K;$("kbox").style.display="none";toast("Schlüssel gespeichert")};
+let RQ="",RF="all";
+const grp=r=>{const a=(r.art||"").toLowerCase();return/ohne garen|kalt|roh|mikrowelle|salat/.test(a)?"kalt":/backen|backofen|gebäck/.test(a)?"back":/kochen|braten|schmoren|grillen|dünsten|frittieren|dämpfen/.test(a)?"warm":"sonst"};
+const lbl=r=>{const a=(r.art||"").toLowerCase();return/backen|backofen/.test(a)?"Backen":/braten|schmoren|grillen/.test(a)?"Braten":/kochen/.test(a)?"Kochen":"Zubereiten"};
+function RV(){const q=RQ.trim().toLowerCase();return RB.filter(r=>(RF==="all"||grp(r)===RF)&&(!q||(r.name+" "+r.art+" "+r.z.map(z=>z.name).join(" ")).toLowerCase().includes(q)))}
+function fbar(){$("rq").style.display=RB.length>=5?"block":"none";const c=$("rch");c.style.display=RB.length>=8?"flex":"none";
+ c.innerHTML=[["all","Alle"],["warm","Kochen und Braten"],["back","Backen"],["kalt","Kalte Küche"]].map(x=>'<button class="pill" data-rf2="'+x[0]+'" style="'+(RF===x[0]?"background:var(--ac);color:#fff;border-color:var(--ac)":"")+'">'+x[1]+'</button>').join("");
+ if(RB.length&&!RV().length)$("rc").innerHTML='<div class="empty">Keine Treffer.</div>'}
+$("rq").oninput=e=>{RQ=e.target.value;rcl()};
+$("rch").onclick=e=>{const v=e.target.dataset.rf2;if(v){RF=v;rcl()}};
+$("rc").onchange=e=>{const d=e.target.dataset;if(d.ga){const r=RB.find(x=>x.id==d.ga);if(r){r.art=e.target.value;sr()}}};
+let SEEN={},DIS=[];try{SEEN=JSON.parse(lg("se_seen")||"{}");DIS=JSON.parse(lg("se_dis")||"[]")}catch(e){}
+function trkL(L){(L.entries||[]).forEach(e=>{const n=norm(e.name);if(!n||/ oder /.test(n))return;const x=SEEN[n]||(SEEN[n]={n,d:e.name.trim(),l:[]});if(!x.l.includes(L.id)){x.l.push(L.id);if(x.l.length>12)x.l.shift()}})}
+function trk(){S.id=S.id||Date.now();trkL(S);ls("se_seen",JSON.stringify(SEEN));dlu()}
+function dlu(){$("dl").innerHTML=[...new Set(FV.map(f=>f.name).concat(Object.values(SEEN).map(x=>x.d)))].slice(0,250).map(n=>'<option value="'+esc(n)+'">').join("")}
+if(!lg("se_seen")){A.forEach(a=>{a.s.id=a.s.id||a.id;trkL(a.s)});S.id=S.id||Date.now();trkL(S);ls("se_seen",JSON.stringify(SEEN))}
+S.id=S.id||Date.now();last=JSON.stringify(S);
+function psg(){const u=Object.values(SEEN).filter(x=>x.l.length>=3&&!FV.some(f=>norm(f.name)===x.n)&&!DIS.includes(x.n)).sort((a,b)=>b.l.length-a.l.length).slice(0,3);
+ $("psug").innerHTML=u.length?'<div class="sm" style="margin:12px 0 6px">Vorschläge</div>'+u.map(x=>'<div class="row" style="align-items:center;margin:4px 0;background:var(--ac2);border-radius:10px;padding:8px 10px"><span style="flex:1;font-size:14px;color:var(--ac)">'+esc(x.d)+' stand auf '+x.l.length+' Listen</span><button data-sa="'+esc(x.n)+'" style="flex:none;min-height:34px;font-size:13px;padding:0 12px">Als Dauerbrenner</button><button data-sx="'+esc(x.n)+'" style="flex:none;min-height:34px;padding:0 10px" aria-label="Nicht vorschlagen">✕</button></div>').join(""):""}
+$("psug").onclick=e=>{const d=e.target.dataset;
+ if(d.sa){const x=SEEN[d.sa];if(x&&!FV.some(f=>norm(f.name)===x.n)){FV.push({id:Date.now(),name:x.d,qty:null,unit:""});sf2();fvl()}}
+ else if(d.sx){DIS.push(d.sx);ls("se_dis",JSON.stringify(DIS));psg()}};
+function pgc(){const n=[...$("fvc").querySelectorAll("[data-fs]")].filter(c=>c.checked).length;$("pgo").textContent=n?n+" hinzufügen":"Nichts gewählt"}
+function fvl(){const g={};FV.forEach(f=>{const c=catOf(norm(f.name));(g[c]=g[c]||[]).push(f)});
+ $("fvc").innerHTML=FV.length?CATS.map((c,ci)=>g[ci]?'<div class="sm" style="margin:12px 0 2px">'+c+'</div>'+g[ci].map(f=>'<div style="display:grid;grid-template-columns:28px 1fr 88px 36px;gap:8px;align-items:center;padding:4px 0"><input type="checkbox" data-fs="'+f.id+'" style="width:22px;min-height:22px" aria-label="Auswählen"><span>'+esc(f.name)+(onList(f)?' <span class="tag">auf der Liste</span>':"")+'</span><input data-fq="'+f.id+'" placeholder="'+esc(f.qty!=null?fq(f.qty,f.unit):"Menge")+'" aria-label="Menge" style="min-height:40px;padding:6px 8px"><button data-fd="'+f.id+'" style="min-height:36px;padding:0" aria-label="Löschen">✕</button></div>').join(""):"").join(""):'<div class="sm" style="margin-top:12px">Noch leer. Tippe oben ein Produkt ein und dann auf den Stern, um es zu merken.</div>';
+ psg();pgc()}
+const qin=id=>[...$("fvc").querySelectorAll("[data-fq]")].find(i=>i.dataset.fq==id);
+$("fvc").onclick=e=>{const t=e.target,d=t.dataset;if(d.fd){if(d.c){FV=FV.filter(f=>f.id!=d.fd);sf2();fvl()}else{t.dataset.c="1";t.textContent="Löschen?"}}};
+$("fvc").onchange=e=>{const t=e.target,d=t.dataset;if(d.fs){const f=FV.find(x=>x.id==d.fs),q=qin(d.fs);if(t.checked){if(q&&!q.value.trim()&&f.qty!=null)q.value=fq(f.qty,f.unit)}else if(q)q.value="";pgc()}};
+$("fvc").oninput=e=>{const d=e.target.dataset;if(d.fq&&e.target.value.trim()){const c=[...$("fvc").querySelectorAll("[data-fs]")].find(i=>i.dataset.fs==d.fq);if(c){c.checked=true;pgc()}}};
+$("pgo").onclick=()=>{const rows=[...$("fvc").querySelectorAll("[data-fs]")].filter(c=>c.checked);if(!rows.length){toast("Bitte zuerst Produkte ankreuzen.");return}
+ let n=0,k=0,bad=0;rows.forEach(c=>{const f=FV.find(x=>x.id==c.dataset.fs),v=qin(c.dataset.fs).value.trim(),p=v?pq(v):{qty:f.qty,unit:f.unit};
+  if(!p){bad++;return}if(onList(f)&&!v){k++;return}
+  S.entries.push({name:f.name,qty:p.qty,unit:p.qty==null?"":p.unit,src:"Dauerbrenner"});n++});
+ save();render();if(bad&&!n){toast("Menge nicht erkannt. Beispiel: 500 g oder 6");return}
+ sh2("psheet",false);toast(n+" Produkte hinzugefügt"+(k?" ("+k+" waren schon drauf)":"")+(bad?" ("+bad+" ohne gültige Menge ausgelassen)":""),"Rückgängig",undo)};
+function fvSave(){const p=parse($("pn").value);if(!p)return;const ex=FV.find(f=>norm(f.name)===norm(p.name));if(ex){ex.qty=p.qty;ex.unit=p.unit}else FV.push({id:Date.now(),name:p.name.trim(),qty:p.qty,unit:p.unit});sf2();$("pn").value="";fvl();toast("Als Dauerbrenner gemerkt: "+p.name)}
+$("pnf").onclick=fvSave;
+$("pna").onclick=()=>{const p=parse($("pn").value);if(!p)return;S.entries.push(Object.assign(p,{src:""}));$("pn").value="";save();render();toast("Hinzugefügt: "+p.name,"Rückgängig",undo)};
+$("pn").onkeydown=e=>{if(e.key==="Enter")$("pna").onclick()};
+$("pbtn").onclick=()=>{fvl();sh2("psheet",true)};$("psx").onclick=()=>sh2("psheet",false);
+$("psheet").onclick=e=>{if(e.target.id==="psheet")sh2("psheet",false)};
+function bkt(){const t=+lg("se_bk"),d=t?Math.floor((Date.now()-t)/864e5):0;$("bkn").textContent=t?"Letztes Backup: "+(d?"vor "+d+(d===1?" Tag":" Tagen"):"heute"):"Noch kein Backup erstellt.";$("bkn").style.color=!t||d>30?"#c2410c":""}
+let WLK=null;async function wl(){try{if(WLK){await WLK.release();WLK=null}if($("wl").checked&&CT===1&&navigator.wakeLock)WLK=await navigator.wakeLock.request("screen")}catch(e){}}
+$("wl").checked=lg("se_wl")==="1";$("wl").onchange=()=>{ls("se_wl",$("wl").checked?"1":"0");wl()};
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wl()});
+function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("hdr").style.display=n===1?"flex":"none";$("addbar").style.display=n===1?"flex":"none";CT=n;sb();wl();window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
-let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
+let tt;function toast(m,a,f,ms){const e=$("toast");e.textContent=m;if(a){const b=document.createElement("button");b.textContent=a;b.style.cssText="margin-left:12px;background:none;color:inherit;text-decoration:underline;min-height:32px;padding:0 4px;font-weight:700";b.onclick=()=>{e.style.display="none";f&&f()};e.append(b)}e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},ms||Math.min(9000,2500+m.length*45)+(a?2500:0))}
 ["sm2","msg","fvm"].forEach(i=>new MutationObserver(()=>{const t=$(i).textContent.trim();if(t)toast(t)}).observe($(i),{childList:true,characterData:true,subtree:true}));
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-render();lists();rcl();fvl();pkl();ub();hashImp();
+if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("Neue Version verfügbar","Neu laden",()=>location.reload(),60000)});navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{})}
+render();lists();rcl();fvl();pkl();ub();bkt();wl();dlu();hashImp();
 if(location.search.includes("shared")){history.replaceState(null,"",location.pathname);try{caches.open("se-share").then(c=>c.match("/shared")).then(r=>r&&r.text().then(t=>{loadTxt(t);caches.delete("se-share")}))}catch(e){}}
 </script>
 </body>
