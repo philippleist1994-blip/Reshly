@@ -48,6 +48,9 @@ details[open]>summary::after{transform:rotate(180deg)}
 #sheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#sheet.on{display:flex}
 .sbox{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:24px 24px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto}
 details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top:10px}details.acc summary{font-weight:700}
+#rsheet,#lsheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#rsheet.on,#lsheet.on{display:flex}
+.lbtn{flex:1;min-width:0;justify-content:flex-start;background:none;font-size:22px;font-weight:700;padding:0 4px;display:flex;align-items:center;gap:6px;min-height:44px;letter-spacing:-.01em;text-align:left}.lbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbtn .ic{opacity:.6}
+#selbar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:21;display:none;align-items:center;gap:12px;padding:10px 14px;max-width:640px;margin:0 auto;background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}#selc{flex:1;font-weight:600}
 #toast{z-index:60!important;position:fixed;left:16px;right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--tx);color:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;display:none;max-width:608px;margin:0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #pr{display:none}
 #ck{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);color:var(--tx);flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
@@ -69,29 +72,26 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 </defs></svg>
 <main>
-<div class="hd"><img src="icon-192.png" alt="" width="36" height="36"><input id="nm" aria-label="Name der Liste"><button id="shb" class="gh" aria-label="Teilen und Sichern"><svg class="ic"><use href="#i-share"/></svg></button></div>
+<div class="hd"><img src="icon-192.png" alt="" width="36" height="36"><button id="lb" class="lbtn" aria-label="Listen wechseln"><span id="lbt"></span><svg class="ic"><use href="#i-chev"/></svg></button><button id="shb" class="gh" aria-label="Teilen und Sichern"><svg class="ic"><use href="#i-share"/></svg></button></div>
 <button id="inst" class="p" style="display:none;width:100%;margin-bottom:12px"><svg class="ic"><use href="#i-dl"/></svg> App installieren</button><div id="ios" class="sm card" style="display:none">Zum Installieren: Teilen-Symbol tippen und „Zum Home-Bildschirm“ wählen.</div>
 <section class="sec on" id="t1">
 <div class="card" id="sum"></div>
-<div id="pl" class="pills"><button class="pill" id="ud" disabled><svg class="ic"><use href="#i-undo"/></svg>Rückgängig</button><button class="pill" id="hd"><svg class="ic"><use href="#i-filter"/></svg><span id="hdt"></span></button><button class="pill" id="rs"><svg class="ic"><use href="#i-reset"/></svg>Zurücksetzen</button></div>
+<div id="pl" class="pills"><button class="pill" id="ud" disabled><svg class="ic"><use href="#i-undo"/></svg>Rückgängig</button><button class="pill" id="hd"><svg class="ic"><use href="#i-filter"/></svg><span id="hdt"></span></button><button class="pill" id="rs"><svg class="ic"><use href="#i-reset"/></svg>Zurücksetzen</button><button class="pill" id="prz"><svg class="ic"><use href="#i-plus"/></svg>Rezept</button></div>
 <details class="card" id="fv"><summary id="fvs"></summary><div id="fvc" style="margin-top:8px"></div><div class="sm" id="fvm" style="margin-top:8px"></div></details>
 <div id="list"></div>
 </section>
 <section class="sec" id="t2">
-<div class="card"><b style="display:flex;align-items:center;gap:8px"><svg class="ic"><use href="#i-cam"/></svg>Rezepte einlesen</b>
-<label class="sm" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="one" style="width:24px;min-height:24px;flex:none">Alle gewählten Bilder gehören zu einem Rezept (mehrseitig)</label>
-<input type="file" id="fi" accept="image/*,application/pdf,video/*" multiple style="margin-top:8px">
-<div class="sm" id="sm2" style="margin-top:8px">Foto, PDF oder kurzes Video (bis ca. 14 MB) wählen. Fremdsprachige Rezepte werden ins Deutsche übersetzt. Danach prüfst du alles.</div></div>
+<div class="row" style="margin:0 0 12px;align-items:center"><div style="flex:1;font-size:22px;font-weight:700;letter-spacing:-.01em">Rezepte</div><button class="p" id="radd" style="flex:none"><svg class="ic"><use href="#i-plus"/></svg> Rezept</button></div>
 <div id="rev"></div>
-<div class="card" id="rc" style="display:none"></div>
+<div id="rc"></div>
 </section>
 <section class="sec" id="t3">
 <div class="card"><b>Backup</b><div class="sm" style="margin:4px 0 8px">Alles in einer Datei: Listen, Rezepte und Dauerbrenner.</div>
 <div class="row" style="margin-top:0"><button id="bkb">Backup erstellen</button><button id="bkr">Wiederherstellen</button></div><input type="file" id="bki" style="display:none"></div>
-<div class="card" id="old" style="display:none"></div>
 <details class="card"><summary><svg class="ic"><use href="#i-pkg"/></svg>Eigene Packungsgrößen</summary><div id="pkc" style="margin-top:8px"></div></details>
 <details class="card"><summary><svg class="ic"><use href="#i-set"/></svg>KI-Einstellungen</summary>
 <p class="sm">Für das Einlesen brauchst du einen kostenlosen Google-Gemini-Schlüssel: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Er bleibt nur auf diesem Gerät. Im kostenlosen Tarif darf Google die gesendeten Bilder zur Produktverbesserung nutzen.</p>
@@ -109,9 +109,25 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <textarea id="io" rows="5" style="display:none;margin-top:10px" placeholder=".einkauf-Inhalt hier einfügen"></textarea>
 <div class="row" id="ioa" style="display:none"><button class="p" id="go">Als neue Liste übernehmen</button><button id="mg">Mit Liste zusammenführen</button><button id="cx">Abbrechen</button></div>
 <div class="sm" id="msg" style="margin-top:10px"></div>
-<div class="row"><button id="nw">Neue Liste starten</button></div>
 </div></div>
 <nav id="tb"><button class="on" data-t="1"><svg class="ic"><use href="#i-cart"/></svg>Einkauf</button><button data-t="2"><svg class="ic"><use href="#i-book"/></svg>Rezepte</button><button data-t="3"><svg class="ic"><use href="#i-set"/></svg>Mehr</button></nav>
+<div id="rsheet"><div class="sbox">
+<div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Rezept hinzufügen</b><button id="rsx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
+<div class="sm" style="margin:8px 0">Foto, PDF oder kurzes Video (bis ca. 14 MB). Fremdsprachige Rezepte werden ins Deutsche übersetzt.</div>
+<div class="row"><button class="p" id="rcam">Foto aufnehmen</button><button id="rfile">Datei wählen</button></div>
+<input type="file" id="fi" accept="image/*,application/pdf,video/*" multiple style="display:none"><input type="file" id="fc" accept="image/*" capture="environment" style="display:none">
+<label class="sm" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="one" style="width:24px;min-height:24px;flex:none">Mehrere Seiten gewählt? Dann zusammen als ein Rezept lesen</label>
+<div class="sm" id="sm2" style="margin-top:10px"></div>
+</div></div>
+<div id="lsheet"><div class="sbox">
+<div class="row" style="margin-top:0;align-items:center"><b style="font-size:19px">Listen</b><button id="lsx" style="flex:none;width:48px;padding:0" aria-label="Schließen">✕</button></div>
+<div class="sm" style="margin:14px 0 6px">Aktuelle Liste</div>
+<div class="card" style="margin:0"><input id="nm" aria-label="Name der Liste" style="font-size:17px;font-weight:600;background:var(--in);border:2px solid transparent;padding:12px 14px;min-height:50px;width:100%"><div class="sm" id="lcur" style="margin-top:8px"></div></div>
+<div class="sm" style="margin:16px 0 6px">Weitere Listen</div>
+<div id="old"></div>
+<div class="row"><button class="p" id="nw">+ Neue Liste</button></div>
+</div></div>
+<div id="selbar"><span id="selc"></span><button class="p" id="selb">Zur Einkaufsliste</button></div>
 <div id="addbar"><input id="q" placeholder="Produkt hinzufügen, z. B. 20 Eier" enterkeyhint="done" autocomplete="off"><button class="p" id="add" aria-label="Hinzufügen" style="flex:none;width:50px;padding:0"><svg class="ic"><use href="#i-plus"/></svg></button></div>
 <div id="toast"></div>
 <div id="ck"></div>
@@ -148,7 +164,7 @@ function groups(){
  return Object.values(g);
 }
 function render(){
- $("nm").value=S.name;
+ $("nm").value=S.name;$("lbt").textContent=S.name;
  const gs=groups(),total=gs.length,dn=gs.filter(x=>S.done[x.k]).length;
  const pct=total?Math.round(dn/total*100):0;
  $("sum").innerHTML=`<b>${dn} von ${total} Produkten erledigt – ${pct} %</b><div class="bar"><i style="width:${pct}%"></i></div><div class="sm">${S.entries.length} Einträge · ${new Set(S.entries.map(e=>e.src||"").filter(Boolean)).size} Rezepte · ${gs.filter(x=>x.src.length>1).length} zusammengeführt · ${gs.filter(x=>!x.has).length} ohne Menge</div>`;
@@ -163,7 +179,7 @@ function render(){
    const srcs=x.src.map(e=>`${e.qty!=null?fmt(e.qty)+" "+(e.unit||""):"?"} · ${esc(e.src||"Manuell")}`).join("<br>");
    h+=`<div class="it ${S.done[x.k]?"done":""} ${open[x.k]?"open":""}"><button class="cb" data-ck="${esc(x.k)}" aria-label="abhaken">${S.done[x.k]?"✓":""}</button><div class="t" data-op="${esc(x.k)}"><div class="nm">${esc(x.disp)}</div>${altc(x)}<div class="sm">${p?`<span class="tag">${p.min?"mind. ":""}${p.n} × ${p.label}</span>`:""}Gesamt: ${q}${x.src.length>1?" · aus "+x.src.length+" Einträgen":""}</div><div class="src sm">${srcs}<div class="row"><input data-qe="${esc(x.k)}" value="${esc(x.has?fq(x.sum,x.unit):"")}" placeholder="Menge" aria-label="Neue Menge"><button class="p" data-qs="${esc(x.k)}">Menge ändern</button></div><select data-cs="${esc(x.k)}">${CATS.map((cc,i)=>`<option value="${i}" ${i===ci?"selected":""}>${cc}</option>`).join("")}</select><br><button data-fv="${esc(x.k)}" style="min-height:36px;margin-top:6px"><svg class="ic star" style="width:15px;height:15px"><use href="#i-star"/></svg> Dauerbrenner</button> <button data-rm="${esc(x.k)}" style="min-height:36px;margin-top:6px">Entfernen</button></div></div></div>`});
   h+="</div>"});
- $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div></div>';
+ $("list").innerHTML=h||'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-cart"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Deine Liste ist leer</div><div class="sm">Tippe unten ein Produkt ein, nimm Dauerbrenner oder lies ein Rezept ein.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button><button data-act="fv">Dauerbrenner</button></div></div>';
 }
 function add(){
  const p=parse($("q").value);if(!p)return;
@@ -171,15 +187,16 @@ function add(){
  $("q").value="";save();render();$("q").focus();
 }
 $("add").onclick=add;$("q").onkeydown=e=>{if(e.key==="Enter")add()};
-$("nm").onchange=e=>{S.name=e.target.value||"Einkaufsliste";save()};
+$("nm").onchange=e=>{S.name=e.target.value||"Einkaufsliste";save();$("lbt").textContent=S.name};
 $("hd").onclick=()=>{S.hide=!S.hide;save();render()};
 $("rs").onclick=()=>{S.done={};save();render()};
-$("nw").onclick=()=>{arch();S={name:"Neue Einkaufsliste",entries:[],done:{},cat:{},hide:false};save();render();lists();$("msg").textContent="Die vorige Liste ist unter „Gespeicherte Listen“ abgelegt."};
+$("nw").onclick=()=>{arch();S={name:"Neue Einkaufsliste",entries:[],done:{},cat:{},hide:false};save();render();lists();sh2("lsheet",false);tab(1);$("msg").textContent="Die vorige Liste findest du unter „Weitere Listen“."};
 $("list").onclick=e=>{
  const t=e.target;
  if(t.dataset.fv){favAdd(t.dataset.fv);t.textContent="✓ gespeichert"}
  else if(t.dataset.qs){setQty(t.dataset.qs)}
  else if(t.dataset.alt){pickAlt(t.dataset.alt,+t.dataset.o)}
+ else if(t.dataset.act){if(t.dataset.act==="rs")sh2("rsheet",true);else{$("fv").open=true;fvl();$("fv").scrollIntoView({behavior:"smooth"})}}
  else if(t.dataset.ck){S.done[t.dataset.ck]=!S.done[t.dataset.ck];save();render()}
  else if(t.dataset.all!=null){groups().forEach(x=>{if((S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn))==t.dataset.all)S.done[x.k]=true});save();render()}
  else if(t.dataset.rm){const k=t.dataset.rm;S.entries=S.entries.filter(en=>norm(en.name)+"|"+(en.unit||"")!==k);delete S.done[k];save();render()}
@@ -204,7 +221,7 @@ function readImp(){
   return{rezepte:rz.map((r,i)=>({id:Date.now()+i,name:r.name.slice(0,80),art:cl(r.garart,40),temp:cl(r.temperatur,30),port:cl(r.portionen,20),ta:num(r.aktivzeit_min),tg:num(r.gesamtzeit_min),vor:la(r.vorbereiten),st:la(r.schritte),luecken:la(r.luecken),z:r.zutaten.slice(0,60).map(z=>({name:String(z.name).slice(0,120),menge:z.menge==null?null:z.menge,einheit:String(z.einheit||"").slice(0,10),opt:!!z.optional,alt:String(z.alternative||"").slice(0,80),u:!!z.unsicher,o:String(z.originaltext||"").slice(0,200)}))})),name:String(o.name||"Importierte Liste").slice(0,80),entries:o.eintraege.map(e=>({name:e.name.slice(0,120),qty:e.qty,unit:String(e.unit||"").slice(0,10),src:String(e.src||"").slice(0,80)}))}
  }catch(x){$("msg").textContent="Ungültiges Format – nichts wurde übernommen.";return null}
 }
-$("go").onclick=()=>{const o=readImp();if(!o)return;arch();S={name:o.name,entries:o.entries,done:{},cat:{},hide:false};$("io").style.display="none";$("ioa").style.display="none";$("msg").textContent="Als neue Liste übernommen (Haken zurückgesetzt). Die vorige Liste ist unter „Gespeicherte Listen“ abgelegt.";save();render();lists();mergeRb(o.rezepte)};
+$("go").onclick=()=>{const o=readImp();if(!o)return;arch();S={name:o.name,entries:o.entries,done:{},cat:{},hide:false};$("io").style.display="none";$("ioa").style.display="none";$("msg").textContent="Als neue Liste übernommen (Haken zurückgesetzt). Die vorige Liste ist unter „Weitere Listen“ abgelegt.";save();render();lists();mergeRb(o.rezepte)};
 $("mg").onclick=()=>{const o=readImp();if(!o)return;S.entries=S.entries.concat(o.entries);mergeRb(o.rezepte);$("io").style.display="none";$("ioa").style.display="none";$("msg").textContent="Mit aktueller Liste zusammengeführt.";save();render()};
 
 const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -225,9 +242,10 @@ $("mdl").onchange=e=>{M=e.target.value.trim()||"gemini-3.5-flash-lite";ls("se_md
 let A=[];try{A=JSON.parse(lg("se_old")||"[]")}catch(e){}
 const sa=()=>ls("se_old",JSON.stringify(A.slice(0,20)));
 function arch(){if(S.entries.length){A.unshift({id:Date.now(),s:S});A=A.slice(0,20);sa()}}
-function lists(){$("old").style.display=A.length?"block":"none";$("old").innerHTML=A.length?"<b>Gespeicherte Listen</b>"+A.map(a=>'<div class="row" style="margin-top:8px"><div class="t" style="align-self:center">'+esc(a.s.name)+'<div class="sm">'+a.s.entries.length+' Einträge</div></div><button data-ao="'+a.id+'" style="flex:none">Öffnen</button><button data-ad="'+a.id+'" style="flex:none" aria-label="Löschen">✕</button></div>').join(""):""}
+function lists(){$("lcur").textContent=S.entries.length+" Einträge";
+ $("old").innerHTML=A.length?A.map(a=>'<div class="card" style="margin:0 0 8px"><div class="row" style="margin-top:0;align-items:center"><div class="t"><span class="nm">'+esc(a.s.name)+'</span><div class="sm">'+a.s.entries.length+' Einträge · '+new Date(a.id).toLocaleDateString("de-DE",{day:"numeric",month:"short"})+'</div></div><button class="p" data-ao="'+a.id+'" style="flex:none">Öffnen</button><button data-ad="'+a.id+'" style="flex:none" aria-label="Löschen">✕</button></div></div>').join(""):'<div class="sm">Keine weiteren Listen. Mit „Neue Liste“ startest du eine zweite, die aktuelle bleibt hier erhalten.</div>'}
 $("old").onclick=e=>{const d=e.target.dataset;
- if(d.ao){const a=A.find(x=>x.id==d.ao);if(!a)return;A=A.filter(x=>x!==a);arch();S=Object.assign({name:"Liste",entries:[],done:{},cat:{},hide:false},a.s);sa();save();render();lists();window.scrollTo(0,0)}
+ if(d.ao){const a=A.find(x=>x.id==d.ao);if(!a)return;A=A.filter(x=>x!==a);arch();S=Object.assign({name:"Liste",entries:[],done:{},cat:{},hide:false},a.s);sa();save();render();lists();sh2("lsheet",false);tab(1);toast("Liste geöffnet: "+S.name)}
  else if(d.ad){if(d.c){A=A.filter(x=>x.id!=d.ad);sa();lists()}else{e.target.dataset.c="1";e.target.textContent="Löschen?"}}};
 function mk(){const gs=groups();return{format:"einkauf",version:1,exportiert:new Date().toISOString(),name:S.name,
  produkte:gs.map(x=>{const p=pack(x);return{name:x.disp,menge:x.has?x.sum:null,einheit:x.unit,kategorie:CATS[S.cat[x.k]!=null?S.cat[x.k]:catOf(x.nn)],verpackung:p?{anzahl:p.n,groesse:p.label}:null,herkunft:x.src.map(e=>e.src||"Manuell")}}),eintraege:S.entries,...rz()}}
@@ -257,7 +275,7 @@ const RD={art:"",temp:"",port:"",ta:null,tg:null,vor:[],st:[],luecken:[]};
 RB=RB.map(r=>Object.assign({},RD,r));
 function mkR(x,fn){return{name:x.name||fn.replace(/\.[^.]+$/,""),art:cl(x.garart,40),temp:cl(x.temperatur,30),port:cl(x.portionen,20),ta:num(x.aktivzeit_min),tg:num(x.gesamtzeit_min),vor:la(x.vorbereiten),st:la(x.schritte),luecken:la(x.luecken),z:(x.zutaten||[]).map(z=>({name:String(z.name||""),menge:typeof z.menge==="number"?z.menge:null,einheit:z.einheit||"",opt:!!z.optional,alt:z.alternative||"",u:!!z.unsicher,o:z.originaltext||""}))}}
 async function scan(files){
- if(!K){$("sm2").textContent="Bitte zuerst unten unter „KI-Einstellungen“ den Gemini-Schlüssel eintragen.";return}
+ if(!K){$("sm2").textContent="Bitte zuerst unter „Mehr“ → „KI-Einstellungen“ den Gemini-Schlüssel eintragen.";return}
  const grp=$("one").checked?[files]:files.map(f=>[f]);
  for(let i=0;i<grp.length;i++){
   const nm=grp[i].map(f=>f.name).join(", ");
@@ -272,7 +290,7 @@ async function scan(files){
    (o.rezepte||[]).forEach(x=>R.push(mkR(x,grp[i][0].name)));
   }catch(e){$("sm2").textContent="„"+nm+"“: "+e.message;rev();return}
  }
- $("sm2").textContent="Fertig. Bitte unten prüfen und bestätigen.";rev();
+ $("sm2").textContent="Fertig. Bitte prüfe die Rezepte und speichere sie.";rev();sh2("rsheet",false);tab(2);
 }
 function ZR(r,i){return r.z.map((z,j)=>'<div class="row" style="margin-top:6px;'+(z.u?"border-left:4px solid #e0a800;padding-left:6px":"")+'"><input data-rz="'+i+"."+j+'.menge" value="'+(z.menge==null?"":z.menge)+'" placeholder="Menge" inputmode="decimal" style="flex:0 0 76px"><input data-rz="'+i+"."+j+'.einheit" value="'+esc(z.einheit)+'" placeholder="Einh." style="flex:0 0 76px"><input data-rz="'+i+"."+j+'.name" value="'+esc(z.name)+'"><button data-rd="'+i+"."+j+'" style="flex:0 0 48px" aria-label="Zutat löschen">✕</button></div>'+(z.u&&z.o?'<div class="sm">Erkannt: '+esc(z.o)+'</div>':"")+(z.alt?'<div class="sm">Alternative: '+esc(z.alt)+'</div>':"")).join("")}
 function rev(){
@@ -303,10 +321,11 @@ function commit(){
 const sel={};
 const fm=m=>m||m===0?m+" Min.":"";
 const hl=t=>esc(t).replace(/(\d+(?:[–,.-]\d+)?\s?(?:Min\.?|Minuten|Std\.?|Stunden?|Sek\.?|°\s?C))/g,"<b>$1</b>");
-function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Portionen einkaufen (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'<div class="row"><button data-rq="'+r.id+'">Zur Einkaufsliste</button></div></div>'}
-function rcl(){$("rc").style.display=RB.length?"block":"none";
- $("rc").innerHTML=RB.length?'<b>Rezepte</b><div class="row"><button class="p" id="rsel">Ausgewählte zur Einkaufsliste</button></div>'+RB.map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?r.port+" Port.":""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
-  return '<div style="margin-top:12px"><div class="row" style="align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div><button data-rk="'+r.id+'" style="flex:none">Kochen</button><button data-rl="'+r.id+'" style="flex:none" aria-label="Rezept löschen">✕</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):""}
+function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Portionen einkaufen (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'</div>'}
+function rcl(){
+ $("rc").innerHTML=RB.length?RB.map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?r.port+" Port.":""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+  return '<div class="card"><div class="row" style="margin-top:0;align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div><button data-rl="'+r.id+'" style="flex:none" aria-label="Rezept löschen">✕</button></div><div class="row"><button class="p" data-rk="'+r.id+'">Kochen</button><button data-rq="'+r.id+'">Zur Liste</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-book"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Noch keine Rezepte</div><div class="sm">Fotografiere ein Rezept oder lade ein PDF hoch. Die App bringt es in eine einheitliche Form.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button></div></div>';
+ sb()}
 let CK=null;
 function ckv(){const n=CK.s.length;
  $("ck").innerHTML='<div class="sm">'+esc(CK.r.name)+' · '+(CK.i+1)+' von '+n+'</div><div class="bar"><i style="width:'+Math.round((CK.i+1)/n*100)+'%"></i></div><div style="flex:1;overflow:auto;font-size:28px;line-height:1.35;font-weight:600;padding:12px 0">'+CK.s[CK.i]+'</div><div class="row"><button id="ckp" style="min-height:64px">Zurück</button><button class="p" id="ckn" style="min-height:64px">'+(CK.i==n-1?"Fertig":"Weiter")+'</button></div><div class="row"><button id="ckx">Kochmodus beenden</button></div>'}
@@ -318,10 +337,11 @@ $("ck").onclick=e=>{const id=e.target.id;
  else if(id==="ckp"){if(CK.i>0){CK.i--;ckv()}}
  else if(id==="ckx"){$("ck").style.display="none";CK=null}};
 $("rc").onclick=e=>{const t=e.target,d=t.dataset,f=id=>RB.find(r=>r.id==id);
- if(d.rs){sel[d.rs]=t.checked}
+ if(d.act==="rs"){sh2("rsheet",true)}
+ else if(d.rs){sel[d.rs]=t.checked;sb()}
  else if(d.rk){const x=f(d.rk);if(x)cook(x)}
  else if(d.rq||t.id==="rsel"){const L=d.rq?[f(d.rq)]:RB.filter(r=>sel[r.id]);if(!L.length||!L[0]){$("sm2").textContent="Bitte zuerst Rezepte ankreuzen.";window.scrollTo(0,0);return}
-  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x,pf(x));n+=a;o+=b});save();render();tab(1);$("sm2").textContent=n+" Zutaten aus "+L.length+" Rezept(en) zur Einkaufsliste hinzugefügt."+(o?" "+o+" noch unsicher.":"");window.scrollTo(0,0)}
+  let n=0,o=0;L.forEach(x=>{const[a,b]=addRec(x,pf(x));n+=a;o+=b});L.forEach(x=>{delete sel[x.id]});save();render();rcl();tab(1);$("sm2").textContent=n+" Zutaten aus "+L.length+" Rezept(en) zur Einkaufsliste hinzugefügt."+(o?" "+o+" noch unsicher.":"");window.scrollTo(0,0)}
  else if(d.rl){if(d.c){RB=RB.filter(r=>r.id!=d.rl);sr();rcl()}else{t.dataset.c="1";t.textContent="Löschen?"}}
  else{const v=t.closest("[data-rv]");if(v){ro[v.dataset.rv]=!ro[v.dataset.rv];rcl()}}};
 function rz(){if(!$("wr").checked)return{};const u=RB.filter(r=>S.entries.some(e=>e.src===r.name));
@@ -437,7 +457,18 @@ $("pkc").onclick=e=>{const t=e.target;
  else if(t.id==="pka"){const n=norm($("pkn").value),q=pq($("pks").value);if(!n||!q||!(q.qty>0)){toast("Bitte Produkt und Größe angeben, z. B. 750 g");return}
   const b=$("pkb").value.trim(),lb=q.qty===1?(b||q.unit):fmt(q.qty)+"-"+q.unit+"-"+(b||"Packung");
   PU=PU.filter(p=>p.n!==n);PU.unshift({n,sz:q.qty,u:q.unit,lb});sp();pkl();render();toast("Gespeichert: "+n+" – "+lb)}};
-function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("addbar").style.display=n===1?"flex":"none";window.scrollTo(0,0)}
+let CT=1;
+function sb(){const n=RB.filter(r=>sel[r.id]).length;$("selbar").style.display=n&&CT===2?"flex":"none";$("selc").textContent=n+" ausgewählt"}
+function sh2(id,on){$(id).classList.toggle("on",on)}
+$("selb").onclick=()=>$("rc").onclick({target:{dataset:{},id:"rsel"}});
+$("radd").onclick=$("prz").onclick=()=>sh2("rsheet",true);
+$("rsx").onclick=()=>sh2("rsheet",false);$("lsx").onclick=()=>sh2("lsheet",false);
+$("rsheet").onclick=e=>{if(e.target.id==="rsheet")sh2("rsheet",false)};
+$("lsheet").onclick=e=>{if(e.target.id==="lsheet")sh2("lsheet",false)};
+$("lb").onclick=()=>{lists();sh2("lsheet",true)};
+$("rcam").onclick=()=>$("fc").click();$("rfile").onclick=()=>$("fi").click();
+$("fc").onchange=e=>{scan([...e.target.files]);e.target.value=""};
+function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("addbar").style.display=n===1?"flex":"none";CT=n;sb();window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},Math.min(9000,2500+m.length*45))}
 ["sm2","msg","fvm"].forEach(i=>new MutationObserver(()=>{const t=$(i).textContent.trim();if(t)toast(t)}).observe($(i),{childList:true,characterData:true,subtree:true}));
