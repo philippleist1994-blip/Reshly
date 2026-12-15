@@ -21,4 +21,4 @@ Danach: Rezepte einlesen, Zutaten prüfen, zur Liste hinzufügen.
 ## Hinweise
 - Das Modell steht in den KI-Einstellungen (Standard: gemini-3.5-flash-lite). Falls Google es umbenennt, dort ändern.
 - Im kostenlosen Google-Tarif gelten Tageslimits, und Google darf die gesendeten Bilder zur Produktverbesserung nutzen.
-- Nach Änderungen an den Dateien in sw.js die Version „se-v23“ hochzählen, damit Geräte die neue Fassung laden.
+- Nach Änderungen an den Dateien in sw.js die Version „se-v24“ hochzählen, damit Geräte die neue Fassung laden.
