@@ -50,6 +50,7 @@ details[open]>summary::after{transform:rotate(180deg)}
 details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top:10px}details.acc summary{font-weight:700}
 #rsheet,#lsheet,#psheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);align-items:flex-end}#rsheet.on,#lsheet.on,#psheet.on{display:flex}
 .sp{width:18px;height:18px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:sp 1s linear infinite;flex:none}@keyframes sp{to{transform:rotate(360deg)}}
+.dts{display:block;margin-top:4px}.dt{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--mu);margin-right:10px}.dt.g{color:var(--ac)}.dt .ic{width:14px;height:14px}
 .t{position:relative}.chv{position:absolute;right:0;top:2px;width:18px;height:18px;opacity:.4;transition:transform .2s}.open .chv{transform:rotate(180deg)}.t .nm{padding-right:24px}
 .lbtn{flex:1;min-width:0;justify-content:flex-start;background:none;font-size:22px;font-weight:700;padding:0 4px;display:flex;align-items:center;gap:6px;min-height:44px;letter-spacing:-.01em;text-align:left}.lbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbtn .ic{opacity:.6}
 #selbar{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:21;display:none;align-items:center;gap:12px;padding:10px 14px;max-width:640px;margin:0 auto;background:var(--card);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd)}#selc{flex:1;font-weight:600}
@@ -75,6 +76,11 @@ details.acc{background:var(--in);border-radius:16px;padding:12px 14px;margin-top
 <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></symbol>
 <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6z"/><path d="M12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></symbol>
+<symbol id="i-egg" viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6 5-6 9.5a6 6 0 0 0 12 0C18 8 15.5 3 12 3z"/></symbol>
+<symbol id="i-leg" viewBox="0 0 24 24"><circle cx="15" cy="9" r="5"/><path d="M11.5 12.5 5.5 18.5"/><circle cx="4.5" cy="19.5" r="1.2"/></symbol>
+<symbol id="i-meat" viewBox="0 0 24 24"><path d="M4 14c0-5 4-9 9-9 4 0 7 2 7 6 0 5-4 9-9 9-4 0-7-2-7-6z"/><circle cx="14" cy="11" r="2"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24"><path d="M3 12c2.5-4 6-5.5 10-4 2 .8 3.5 2.5 5 4-1.5 1.5-3 3.2-5 4-4 1.5-7.5 0-10-4z"/><path d="m18 12 3-3v6z"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 </defs></svg>
 <main>
@@ -332,10 +338,11 @@ function commit(){
 const sel={};
 const fm=m=>{if(m==null||m==="")return"";m=+m;if(m<60)return m+" Min.";if(m<1440){const h=Math.floor(m/60),r=Math.round(m%60);return h+" Std."+(r?" "+r+" Min.":"")}const d=Math.floor(m/1440),h=Math.round((m%1440)/60);return d+(d>1?" Tage":" Tag")+(h?" "+h+" Std.":"")};
 const hl=t=>esc(t).replace(/(\d+(?:[–,.-]\d+)?\s?(?:Min\.?|Minuten|Std\.?|Stunden?|Sek\.?|°\s?C))/g,"<b>$1</b>");
-function rbody(r){return '<div class="sm" style="margin-top:6px">'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Für wie viele einkaufen? (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'<div class="row"><input data-ga="'+r.id+'" value="'+esc(r.art)+'" placeholder="Garart (z. B. Backen)" aria-label="Garart"></div><div class="row"><button data-rl="'+r.id+'">Rezept löschen</button></div></div>'}
+function rbody(r){const ex=[r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?(/^\d+([.,]\d+)?$/.test(String(r.port).trim())?r.port+" Portionen":r.port):""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+ return '<div class="sm" style="margin-top:8px">'+(ex?ex+'<br>':"")+(diet(r).length?'<span style="font-size:12px">Symbole aus der Zutatenliste abgeleitet, ohne Gewähr.</span>':"")+(parseFloat(r.port)>0?'<div class="row"><input data-pf="'+r.id+'" inputmode="decimal" placeholder="Für wie viele einkaufen? (Rezept: '+esc(r.port)+')" aria-label="Portionen"></div>':"")+'<div class="row"><button class="p" data-rk="'+r.id+'">'+lbl(r)+'</button><button data-rq="'+r.id+'">Zur Liste</button></div><br>'+(r.vor.length?'<b>Vorbereiten</b><br>'+r.vor.map(esc).join("<br>")+'<br><br>':"")+(r.st.length?'<b>Schritte</b><br>'+r.st.map((x,i)=>(i+1)+". "+hl(x)).join("<br>")+'<br><br>':"")+'<b>Zutaten</b><br>'+r.z.map(z=>esc((z.menge!=null?fmt(z.menge)+" "+(z.einheit||"")+" ":"")+z.name+(z.opt?" (optional)":"")+(z.alt?" oder "+z.alt:""))).join("<br>")+'<div class="row"><input data-ga="'+r.id+'" value="'+esc(r.art)+'" placeholder="Garart (z. B. Backen)" aria-label="Garart"></div><div class="row"><button data-rl="'+r.id+'">Rezept löschen</button></div></div>'}
 function rcl(){
- $("rc").innerHTML=RB.length?RV().map(r=>{const c=[r.art,r.temp,r.ta!=null?"aktiv "+fm(r.ta):"",r.tg!=null?"gesamt "+fm(r.tg):"",r.port?(/^\d+([.,]\d+)?$/.test(String(r.port).trim())?r.port+" Portionen":r.port):""].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
-  return '<div class="card'+(ro[r.id]?' open':'')+'"><div class="row" style="margin-top:0;align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><svg class="ic chv"><use href="#i-chev"/></svg><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+'</div></div></div><div class="row"><button class="p" data-rk="'+r.id+'">'+lbl(r)+'</button><button data-rq="'+r.id+'">Zur Liste</button></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-book"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Noch keine Rezepte</div><div class="sm">Fotografiere ein Rezept oder lade ein PDF hoch. Die App bringt es in eine einheitliche Form.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button></div></div>';
+ $("rc").innerHTML=RB.length?RV().map(r=>{const c=[r.art,r.tg!=null?fm(r.tg):(r.ta!=null?"aktiv "+fm(r.ta):"")].filter(Boolean).map(x=>'<span class="tag">'+esc(x)+'</span>').join("");
+  return '<div class="card'+(ro[r.id]?' open':'')+'"><div class="row" style="margin-top:0;align-items:center"><input type="checkbox" data-rs="'+r.id+'" '+(sel[r.id]?"checked":"")+' style="flex:none;width:28px;min-height:28px" aria-label="Auswählen"><div class="t" data-rv="'+r.id+'"><svg class="ic chv"><use href="#i-chev"/></svg><span class="nm">'+esc(r.name)+'</span><div class="sm">'+(c||r.z.length+" Zutaten")+dietH(r)+'</div></div></div>'+(ro[r.id]?rbody(r):"")+'</div>'}).join(""):'<div class="empty"><svg class="ic" style="width:56px;height:56px;opacity:.3"><use href="#i-book"/></svg><div style="font-weight:700;font-size:19px;color:var(--tx);margin:10px 0 4px">Noch keine Rezepte</div><div class="sm">Fotografiere ein Rezept oder lade ein PDF hoch. Die App bringt es in eine einheitliche Form.</div><div class="row" style="justify-content:center;margin-top:14px"><button class="p" data-act="rs">Rezept hinzufügen</button></div></div>';
  fbar();sb()}
 let CK=null;
 function ckv(){const n=CK.s.length;
@@ -515,6 +522,19 @@ function bkt(){const t=+lg("se_bk"),d=t?Math.floor((Date.now()-t)/864e5):0;$("bk
 let WLK=null;async function wl(){try{if(WLK){await WLK.release();WLK=null}if($("wl").checked&&CT===1&&navigator.wakeLock)WLK=await navigator.wakeLock.request("screen")}catch(e){}}
 $("wl").checked=lg("se_wl")==="1";$("wl").onchange=()=>{ls("se_wl",$("wl").checked?"1":"0");wl()};
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wl()});
+const DT={veg:["i-sprout","Vegan",1],vgt:["i-egg","Vegetarisch",1],gef:["i-leg","Geflügel"],sch:["i-meat","Schwein"],rin:["i-meat","Rind"],fle:["i-meat","Fleisch"],fis:["i-fish","Fisch und Meeresfrüchte"]};
+function diet(r){const all=(r.z||[]).map(z=>norm(z.name)).filter(Boolean);if(!all.length)return[];
+ const n=all.filter(x=>!/vegan|vegetar|tofu|seitan|soja|pflanzlich|blumenkohl|sellerie|gemüse|kichererbse|linse|pilz/.test(x)),has=re=>n.some(x=>re.test(x)),m=[];
+ if(has(/hähnchen|hühn|huhn|pute|truthahn|(^|\s)ente($|\s)|entenbrust|gans|geflügel|chicken/))m.push("gef");
+ if(has(/schwein|speck|bacon|schinken|pancetta|guanciale|kasseler/))m.push("sch");
+ if(has(/rind|roastbeef|ochsen|kalb|beef/))m.push("rin");
+ if(has(/hackfleisch|gehacktes|(^|\s)hack($|\s)|mett|gulasch|wurst|salami|chorizo|lamm|hammel|hirsch|kaninchen|leber|fleisch(?!tomate)|steak|schnitzel|frikadelle|gyros|döner/))m.push("fle");
+ if(has(/lachs|thunfisch|forelle|kabeljau|seelachs|zander|fisch|garnele|shrimp|scampi|krabbe|muschel|tintenfisch|calamari|sardine|hering|makrele|anchovis|dorade|meeresfrüchte/))m.push("fis");
+ if(m.length)return m.slice(0,3);
+ if(all.some(x=>/gelatine|schmalz|talg|worcester|austernsauce/.test(x)))return[];
+ const d=all.some(x=>!/kokos|mandel|hafer|soja|reis|cashew|pflanz|vegan|erdnuss|nuss|kakao/.test(x)&&/milch|sahne|butter|käse|quark|joghurt|schmand|crème|creme|mozzarella|burrata|parmesan|feta|halloumi|ricotta|mascarpone|molke|sauerrahm|skyr|kefir|(^|\s)eier?($|\s)|eigelb|eiweiß|eiernudel|honig|mayonnaise|ghee/.test(x));
+ return[d?"vgt":"veg"]}
+const dietH=r=>{const d=diet(r);return d.length?'<span class="dts">'+d.map(k=>'<span class="dt'+(DT[k][2]?" g":"")+'" title="Aus der Zutatenliste abgeleitet"><svg class="ic"><use href="#'+DT[k][0]+'"/></svg>'+DT[k][1]+'</span>').join("")+'</span>':""};
 function tab(n){for(let i=1;i<4;i++){$("t"+i).classList.toggle("on",i===n);$("tb").children[i-1].classList.toggle("on",i===n)}$("hdr").style.display=n===1?"flex":"none";$("addbar").style.display=n===1?"flex":"none";CT=n;sb();wl();window.scrollTo(0,0)}
 $("tb").onclick=e=>{const b=e.target.closest("button");if(b)tab(+b.dataset.t)};
 let tt;function toast(m,a,f,ms){const e=$("toast");e.textContent=m;if(a){const b=document.createElement("button");b.textContent=a;b.style.cssText="margin-left:12px;background:none;color:inherit;text-decoration:underline;min-height:32px;padding:0 4px;font-weight:700";b.onclick=()=>{e.style.display="none";f&&f()};e.append(b)}e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>{e.style.display="none"},ms||Math.min(9000,2500+m.length*45)+(a?2500:0))}
