@@ -409,7 +409,7 @@ function pickAlt(k,i){const g=groups().find(x=>x.k===k);if(!g)return;const b=g.d
  save();render();toast("Gewählt: "+c,"Rückgängig",undo)}
 async function sendFile(body,fn,title){for(const ty of ["application/json","text/plain"]){const f=new File([body],fn,{type:ty});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title});return true}}catch(e){if(e.name==="AbortError")return true}}
  const a=document.createElement("a");a.href=URL.createObjectURL(new File([body],fn,{type:"application/json"}));a.download=fn;document.body.appendChild(a);a.click();a.remove();return false}
-$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV,gedaechtnis:MEM}),"Reshly-Backup-"+new Date().toISOString().slice(0,10)+".json","Reshly Backup");ls("se_bk",Date.now());bkt();if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
+$("bkb").onclick=async()=>{const ok=await sendFile(JSON.stringify({format:"einkauf-backup",version:1,exportiert:new Date().toISOString(),liste:S,gespeichert:A,rezepte:RB,dauerbrenner:FV,gedaechtnis:MEM,imblick:lg("se_ib")}),"Reshly-Backup-"+new Date().toISOString().slice(0,10)+".json","Reshly Backup");ls("se_bk",Date.now());bkt();if(!ok)$("msg").textContent="Das Backup wurde heruntergeladen. Bewahre die Datei sicher auf."};
 $("bkr").onclick=()=>$("bki").click();
 $("bki").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  try{if(f.size>8e6)throw 0;const o=JSON.parse(await f.text()),okE=a=>Array.isArray(a)&&a.every(x=>x&&typeof x.name==="string");
@@ -600,5 +600,6 @@ if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;
 render();lists();rcl();fvl();pkl();ub();bkt();wl();dlu();hashImp();
 if(location.search.includes("shared")){history.replaceState(null,"",location.pathname);try{caches.open("se-share").then(c=>c.match("/shared")).then(r=>r&&r.text().then(t=>{loadTxt(t);caches.delete("se-share")}))}catch(e){}}
 </script>
+<script src="imblick.js"></script>
 </body>
 </html>
